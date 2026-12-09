@@ -15,8 +15,8 @@
 
 	type Tab = 'Education' | 'Experience' | 'Achievement' | 'Certificate';
 	const tabs: { id: Tab; icon: IconName }[] = [
-		{ id: 'Education', icon: 'graduation' },
 		{ id: 'Experience', icon: 'briefcase' },
+		{ id: 'Education', icon: 'graduation' },
 		{ id: 'Achievement', icon: 'trophy' },
 		{ id: 'Certificate', icon: 'award' }
 	];
@@ -26,7 +26,7 @@
 		Achievement: achievements
 	};
 
-	let activeTab = $state<Tab>('Education');
+	let activeTab = $state<Tab>('Experience');
 	const [send, receive] = crossfade({ duration: 500, easing: expoOut });
 </script>
 

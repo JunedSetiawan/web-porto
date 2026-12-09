@@ -24,10 +24,10 @@ export const socials: { label: string; href: string; icon: IconName }[] = [
 ];
 
 export const roles = [
-	'web applications',
-	'company profiles & CMS',
-	'admin dashboards',
-	'REST APIs'
+	'Full-stack Development & API Integrations',
+	'SaaS web applications',
+	'Admin Dashboards CMS',
+	'CI/CD & server automation'
 ];
 
 export const stats = [
@@ -69,10 +69,10 @@ export type TimelineItem = {
 export const education: TimelineItem[] = [
 	{
 		title: 'Politeknik Elektronika Negeri Surabaya',
-		org: 'Associate Degree (D3) — Informatics Engineering · GPA 3.65 / 4.00',
+		org: 'Associate Degree (D3) — Informatics Engineering · GPA 3.61 / 4.00',
 		period: 'Aug 2022 — Aug 2025',
 		description:
-			'Graduated with a GPA of 3.65. Completed a comprehensive program in software development, database management, web technologies, and system analysis, with a strong focus on the practical application of programming languages and modern development frameworks.',
+			'Graduated with a GPA of 3.61. Completed a comprehensive program in software development, database management, web technologies, and system analysis, with a strong focus on the practical application of programming languages and modern development frameworks.',
 		tags: [
 			'Graduated',
 			'Software Engineering',
@@ -94,19 +94,35 @@ export const education: TimelineItem[] = [
 export const experience: TimelineItem[] = [
 	{
 		title: 'Iconix Software',
-		org: 'Full-Stack Developer — Laravel · Server & Database',
+		org: 'Full-Stack Developer — Laravel · Server & DevOps',
 		period: 'Aug 2025 — Present',
 		current: true,
 		description:
-			'Building and maintaining web applications end-to-end with Laravel — from database design and back-end logic to responsive front-end interfaces. Beyond the application code, I also handle the infrastructure behind it, including server setup and maintenance, database administration, and deployments.',
-		bulletsTitle: 'Key responsibilities',
+			'Main developer behind the Laravel 12 rebuild of a multi-branch beauty clinic management SaaS used by many clinics across several production servers. I led the migration from the legacy system to a clean new database, built most of the modules end-to-end — front desk, treatments, cashier, pharmacy, warehouse, finance, and reporting — and own the infrastructure that runs it, from server provisioning to automated deployments.',
+		bulletsTitle: 'Key contributions',
 		bullets: [
-			'Full-stack web application development with Laravel',
-			'Server setup, configuration, and maintenance',
-			'Database design, administration, and optimization',
-			'Deployment and keeping production systems running reliably'
+			'Redesigned the database schema and built Artisan tooling to migrate years of legacy clinic & finance data into Laravel 12',
+			'Built core clinic modules end-to-end: patient registration, queue & appointments, medical records, treatments, prescriptions, and a cashier/POS with promos, member deposits, reward points, and staff fees',
+			'Developed pharmacy & warehouse inventory (stock transfers, purchase orders, stock opname) and a double-entry finance module with dozens of Excel/PDF reports',
+			'Integrated SatuSehat (ICD-9/10), Accurate Online, Xendit & Midtrans payment gateways, a WhatsApp gateway, and S3/SFTP storage',
+			'Added real-time notifications with Laravel Reverb, queues & scheduled jobs, activity logs, role & permissions, and patient data encryption, and improved performance and test coverage with PHPUnit',
+			'Automated CI/CD with GitHub Actions to multiple servers, plus Bash scripts for provisioning, per-clinic setup, backups, license expiry, and server hardening'
 		],
-		tags: ['Laravel', 'PHP', 'MySQL', 'PostgreSQL', 'Linux Server', 'Deployment', 'Tailwind CSS']
+		tags: [
+			'Laravel 12',
+			'PHP',
+			'MySQL',
+			'jQuery',
+			'Laravel Reverb',
+			'REST API',
+			'Payment Gateway',
+			'GitHub Actions',
+			'Bash',
+			'Linux Server',
+			'Supervisor',
+			'S3 Storage',
+			'PHPUnit'
+		]
 	},
 	{
 		title: 'Freelance Web Developer',

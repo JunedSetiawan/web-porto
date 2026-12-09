@@ -19,6 +19,8 @@
 			},
 			{ rootMargin: '0px 0px -8% 0px' }
 		);
+		// Elements marked [data-reveal-instant] show on load instead of waiting for scroll.
+		document.querySelectorAll('[data-reveal-instant]').forEach((el) => el.classList.add('revealed'));
 		const scan = () =>
 			document.querySelectorAll('[data-reveal]:not(.revealed)').forEach((el) => io.observe(el));
 		scan();

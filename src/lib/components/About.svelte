@@ -13,13 +13,13 @@
 			<div class="space-y-6 text-lg leading-relaxed text-muted lg:col-span-7">
 				<p class="text-xl text-pretty text-fg md:text-2xl md:leading-snug" data-reveal>
 					Hi, I'm {profile.name} — a Full-Stack Developer at Iconix Software and a graduate of Politeknik
-					Elektronika Negeri Surabaya in Informatics Engineering, with a GPA of 3.65.
+					Elektronika Negeri Surabaya in Informatics Engineering, with a GPA of 3.61.
 				</p>
 				<p data-reveal style="--d: 100ms">
-					I build web applications end-to-end with Laravel — from database design and back-end logic
-					to clean, responsive interfaces. Beyond the code, I also take care of what runs it:
-					setting up and maintaining servers, managing databases, and keeping deployments running
-					smoothly.
+					At Iconix, I led the Laravel 12 rebuild of a multi-branch beauty clinic management SaaS —
+					migrating legacy data, building modules from the front desk to cashier, pharmacy, and
+					finance, integrating services like SatuSehat, Accurate, payment gateways, and WhatsApp, and
+					automating deployments across multiple servers.
 				</p>
 				<p data-reveal style="--d: 200ms">
 					My journey began with a fascination for computers, which grew into a passion for building

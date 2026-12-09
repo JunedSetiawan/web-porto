@@ -53,7 +53,7 @@
 						<span class="absolute inset-0 animate-ping rounded-full bg-emerald-400/70"></span>
 						<span class="relative size-2.5 rounded-full bg-emerald-400"></span>
 					</span>
-					Available for freelance & full-time work
+					Currently at Iconix Software · open to work & freelance
 				</span>
 			</div>
 
@@ -67,7 +67,7 @@
 						<span class="inline-block">Hi, I'm</span>
 					</span>
 				</span>
-				<span class="mt-2 block text-6xl leading-[0.95] sm:text-7xl lg:text-8xl">
+				<span class="mt-2 block text-3xl leading-[0.95] sm:text-7xl lg:text-8xl">
 					<span
 						class="inline-block overflow-hidden pb-2 align-bottom"
 						data-reveal="mask"
@@ -80,7 +80,7 @@
 						data-reveal="mask"
 						style="--d: 300ms"
 					>
-						<span class="text-accent-gradient inline-block"> Setiawan </span>
+						<span class="text-accent-gradient inline-block"> Setiawan Suyadi</span>
 					</span>
 				</span>
 			</h1>
@@ -90,7 +90,7 @@
 				data-reveal
 				style="--d: 450ms"
 			>
-				<span>Laravel & full-stack developer building</span>
+				<span>Laravel web development enthusiast & full-stack developer building</span>
 				<span class="relative inline-grid overflow-hidden font-medium text-fg">
 					{#key roleIndex}
 						<span
@@ -109,11 +109,17 @@
 				data-reveal
 				style="--d: 550ms"
 			>
-				Passionate about creating efficient and innovative web solutions with expertise in Laravel,
-				modern web technologies, and user-centered design principles.
+				Skilled Laravel developer with a background in web application development and a passion for
+				creating efficient and innovative solutions — experienced in database design, teamwork, and
+				continuously learning the latest technology.
 			</p>
 
-			<div class="mt-10 flex flex-wrap items-center gap-3" data-reveal style="--d: 650ms">
+			<div
+				class="mt-10 flex flex-wrap items-center gap-3"
+				data-reveal-instant
+				data-reveal
+				style="--d: 650ms"
+			>
 				<a href="#portfolio" class="btn btn-primary group">
 					View my work
 					<Icon name="arrow-right" class="size-4 transition-transform group-hover:translate-x-1" />
@@ -121,7 +127,7 @@
 				<a href="#contact" class="btn btn-ghost">Get in touch</a>
 			</div>
 
-			<div class="mt-10 flex items-center gap-3" data-reveal style="--d: 750ms">
+			<div class="mt-10 flex items-center gap-3" data-reveal-instant data-reveal style="--d: 750ms">
 				{#each socials as social (social.label)}
 					<a
 						href={social.href}
@@ -193,7 +199,9 @@
 							>
 								<div class="min-w-0">
 									<p class="truncate text-sm font-semibold">{profile.name}</p>
-									<p class="truncate text-xs text-white/70">Web Developer · {profile.location}</p>
+									<p class="truncate text-xs text-white/70">
+										Full-Stack Developer · {profile.location}
+									</p>
 								</div>
 								<span
 									class="grid size-9 shrink-0 place-items-center rounded-full bg-white text-black"
