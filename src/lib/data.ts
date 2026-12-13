@@ -19,7 +19,7 @@ export const navItems = [
 
 export const socials: { label: string; href: string; icon: IconName }[] = [
 	{ label: 'GitHub', href: 'https://github.com/JunedSetiawan', icon: 'github' },
-	{ label: 'LinkedIn', href: 'https://linkedin.com/in/juned-setiawan', icon: 'linkedin' },
+	{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/junedsetiawan502', icon: 'linkedin' },
 	{ label: 'Email', href: `mailto:${profile.email}`, icon: 'mail' }
 ];
 
