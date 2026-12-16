@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Icon from './Icon.svelte';
-	import { navItems, socials } from '#lib/data.ts';
+	import { navItems, profile, socials } from '#lib/data.ts';
 
 	const year = new Date().getFullYear();
 </script>
@@ -23,6 +23,10 @@
 				<img src="/logo.png" alt="Juned Setiawan" class="h-8 w-auto" />
 				<p class="mt-5 text-muted">
 					Software engineer passionate about creating efficient and innovative web solutions.
+				</p>
+				<p class="mt-3 inline-flex items-center gap-1.5 text-sm text-subtle">
+					<Icon name="map-pin" class="size-4" />
+					{profile.location}
 				</p>
 			</div>
 
