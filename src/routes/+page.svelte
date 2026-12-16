@@ -11,12 +11,12 @@
 	<title>Juned Setiawan Suyadi - Full-Stack Developer</title>
 	<meta
 		name="description"
-		content="Juned Setiawan Suyadi - Web Development Enthusiast and Full-Stack Laravel Developer at Iconix Software, building SaaS web applications, API integrations, and server automation."
+		content="Juned Setiawan Suyadi - Web Development Enthusiast and Full-Stack Laravel Developer based in Ponorogo, Indonesia, working at Iconix Software, building SaaS web applications, API integrations, and server automation."
 	/>
 	<meta name="title" content="Juned Setiawan Suyadi" />
 	<meta
 		name="keywords"
-		content="Juned Setiawan, Juned Setiawan Suyadi, Web Development, Web Development Enthusiast, Web developer, Full-Stack Developer, Backend Developer, Laravel Developer, Web App Developer."
+		content="Juned Setiawan, Juned Setiawan Suyadi, Web Development, Web Development Enthusiast, Web developer, Full-Stack Developer, Backend Developer, Laravel Developer, Web App Developer, Web Developer Ponorogo, Developer Ponorogo."
 	/>
 	<meta name="author" content="Juned Setiawan Suyadi" />
 </svelte:head>

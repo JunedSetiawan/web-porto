@@ -5,7 +5,7 @@ export const profile = {
 	fullName: 'Juned Setiawan Suyadi',
 	email: 'junedhayko502@gmail.com',
 	whatsapp: { display: '+62 823-6526-5904', url: 'https://wa.me/6282365265904' },
-	location: 'Indonesia',
+	location: 'Ponorogo, Indonesia',
 	photo: '/profile.png'
 };
 

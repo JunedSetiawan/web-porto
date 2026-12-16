@@ -12,8 +12,9 @@
 		<div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
 			<div class="space-y-6 text-lg leading-relaxed text-muted lg:col-span-7">
 				<p class="text-xl text-pretty text-fg md:text-2xl md:leading-snug" data-reveal>
-					Hi, I'm {profile.name} — a Full-Stack Developer at Iconix Software and a graduate of Politeknik
-					Elektronika Negeri Surabaya in Informatics Engineering, with a GPA of 3.61.
+					Hi, I'm {profile.name} — a Full-Stack Developer based in {profile.location}, currently
+					working at Iconix Software. I'm a graduate of Politeknik Elektronika Negeri Surabaya in
+					Informatics Engineering, with a GPA of 3.61.
 				</p>
 				<p data-reveal style="--d: 100ms">
 					At Iconix, I led the Laravel 12 rebuild of a multi-branch beauty clinic management SaaS —
