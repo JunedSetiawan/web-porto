@@ -15,16 +15,14 @@
 					<ul class="flex shrink-0" aria-hidden={copy > 0}>
 						{#each row as skill (skill.name)}
 							<li
-								class="clay-sm group mr-5 flex items-center gap-3.5 rounded-3xl px-6 py-4 text-base font-bold whitespace-nowrap md:mr-7 md:px-7 md:py-5"
+								class="clay-sm mr-5 flex items-center gap-3.5 rounded-3xl px-6 py-4 text-base font-bold whitespace-nowrap md:mr-7 md:px-7 md:py-5"
 							>
 								<img
 									src={skill.icon}
 									alt=""
 									width="32"
 									height="32"
-									class="size-7 object-contain grayscale transition duration-300 group-hover:grayscale-0 md:size-8 {skill.invertDark
-										? 'dark:invert'
-										: 'dark:brightness-250 dark:group-hover:brightness-100'}"
+									class="size-7 object-contain md:size-8 {skill.onDark ?? ''}"
 								/>
 								{skill.name}
 							</li>

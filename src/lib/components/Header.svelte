@@ -9,7 +9,7 @@
 
 	let menuOpen = $state(false);
 	let active = $state('');
-	let dark = $state(true);
+	let dark = $state(false);
 
 	onMount(() => {
 		dark = document.documentElement.classList.contains('dark');

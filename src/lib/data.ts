@@ -114,8 +114,8 @@ export const credentials: { period: string; title: string; detail: string; href?
 export type Skill = {
 	name: string;
 	icon: string;
-	/** Near-black logos that need inverting on a dark background. */
-	invertDark?: boolean;
+	/** Extra classes for logos too dark to read on the dark theme. */
+	onDark?: 'dark:invert dark:hue-rotate-180' | 'dark:brightness-160';
 };
 
 const devicon = (path: string) => `https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${path}`;
@@ -128,7 +128,7 @@ export const skillRows: Skill[][] = [
 			name: 'Tailwind CSS',
 			icon: 'https://www.vectorlogo.zone/logos/tailwindcss/tailwindcss-icon.svg'
 		},
-		{ name: 'MySQL', icon: devicon('mysql/mysql-original.svg') },
+		{ name: 'MySQL', icon: devicon('mysql/mysql-original.svg'), onDark: 'dark:brightness-160' },
 		{ name: 'JavaScript', icon: devicon('javascript/javascript-original.svg') },
 		{ name: 'Git', icon: devicon('git/git-original.svg') },
 		{ name: 'Node.js', icon: devicon('nodejs/nodejs-original.svg') },
@@ -139,18 +139,26 @@ export const skillRows: Skill[][] = [
 	[
 		{ name: 'HTML5', icon: devicon('html5/html5-original.svg') },
 		{ name: 'CSS3', icon: devicon('css3/css3-original.svg') },
-		{ name: 'jQuery', icon: devicon('jquery/jquery-original.svg') },
-		{ name: 'Next.js', icon: devicon('nextjs/nextjs-original.svg'), invertDark: true },
+		{ name: 'jQuery', icon: devicon('jquery/jquery-original.svg'), onDark: 'dark:brightness-160' },
+		{
+			name: 'Next.js',
+			icon: devicon('nextjs/nextjs-original.svg'),
+			onDark: 'dark:invert dark:hue-rotate-180'
+		},
 		{
 			name: 'AdonisJS',
 			icon: 'https://www.vectorlogo.zone/logos/adonisjs/adonisjs-icon.svg',
-			invertDark: true
+			onDark: 'dark:invert dark:hue-rotate-180'
 		},
-		{ name: 'Express.js', icon: devicon('express/express-original.svg'), invertDark: true },
+		{
+			name: 'Express.js',
+			icon: devicon('express/express-original.svg'),
+			onDark: 'dark:invert dark:hue-rotate-180'
+		},
 		{
 			name: 'Prisma',
 			icon: 'https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/prisma/prisma-original.svg',
-			invertDark: true
+			onDark: 'dark:invert dark:hue-rotate-180'
 		},
 		{ name: 'Refine.dev', icon: 'https://avatars.githubusercontent.com/u/58008469?s=200&v=4' },
 		{

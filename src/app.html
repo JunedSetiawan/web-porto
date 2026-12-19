@@ -21,10 +21,8 @@
 				try {
 					stored = localStorage.getItem('theme');
 				} catch (e) {}
-				var dark = stored
-					? stored === 'dark'
-					: !window.matchMedia('(prefers-color-scheme: light)').matches;
-				root.classList.toggle('dark', dark);
+				// Light is the default; dark only when the visitor has chosen it.
+				root.classList.toggle('dark', stored === 'dark');
 			})();
 		</script>
 		%sveltekit.head%
