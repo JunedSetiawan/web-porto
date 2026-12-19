@@ -4,7 +4,17 @@
 	import { expoOut } from 'svelte/easing';
 	import Icon from './Icon.svelte';
 	import SectionHeading from './SectionHeading.svelte';
-	import { expertise, skillCategories, skills } from '#lib/data.ts';
+	import { expertise, skillCategories, skills, type SkillCategory } from '#lib/data.ts';
+
+	// One clay colour per category, so the grid can be read at a glance.
+	const tones: Record<SkillCategory, string> = {
+		Frontend: 'tone-sky',
+		Backend: 'tone-rose',
+		Framework: 'tone-mint',
+		Database: 'tone-butter',
+		Tools: 'tone-lilac'
+	};
+	const expertiseTones = ['tone-sky', 'tone-lilac', 'tone-mint'];
 
 	let selected = $state<(typeof skillCategories)[number]>('All');
 	const filtered = $derived(
@@ -16,26 +26,25 @@
 <section id="skill" class="section">
 	<div class="container-x">
 		<SectionHeading
-			eyebrow="Skills"
 			title="Tools of"
 			highlight="the trade."
 			description="A comprehensive overview of the technologies and tools I use to build modern, scalable web applications and deliver exceptional user experiences."
 		/>
 
-		<div class="mb-10 flex flex-wrap gap-2" data-reveal>
+		<div class="well mb-10 flex w-fit flex-wrap gap-1 rounded-[32px] p-2" data-reveal>
 			{#each skillCategories as category (category)}
 				<button
 					type="button"
-					class="relative isolate rounded-full border px-4 py-2 text-sm transition-colors duration-300 {selected ===
+					class="relative isolate rounded-full px-5 py-2.5 text-sm font-extrabold transition-colors duration-300 {selected ===
 					category
-						? 'border-transparent text-bg'
-						: 'border-line text-muted hover:border-line-strong hover:text-fg'}"
+						? 'text-fg'
+						: 'text-muted hover:text-fg'}"
 					aria-pressed={selected === category}
 					onclick={() => (selected = category)}
 				>
 					{#if selected === category}
 						<span
-							class="absolute inset-0 -z-10 rounded-full bg-fg"
+							class="clay-sm absolute inset-0 -z-10 rounded-full!"
 							in:receive={{ key: 'skill-filter' }}
 							out:send={{ key: 'skill-filter' }}
 						></span>
@@ -46,28 +55,22 @@
 		</div>
 
 		<div data-reveal style="--d: 100ms">
-			<ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+			<ul class="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 md:grid-cols-4 lg:grid-cols-6">
 				{#each filtered as skill, i (skill.name)}
 					<li
 						animate:flip={{ duration: 600, easing: expoOut }}
 						in:scale={{ start: 0.85, duration: 500, delay: i * 25, easing: expoOut }}
 					>
 						<div
-							class="card spotlight group flex h-full flex-col items-center p-5 text-center"
-							data-spotlight
+							class="clay flex h-full flex-col items-center rounded-[28px]! p-5 text-center {tones[
+								skill.category
+							]}"
 						>
-							<div
-								class="grid size-14 place-items-center rounded-2xl border border-line bg-elevated transition-transform duration-500 ease-out group-hover:-translate-y-1 group-hover:scale-110"
-							>
-								<img
-									src={skill.icon}
-									alt=""
-									class="size-8 object-contain {skill.invertDark ? 'dark:invert' : ''}"
-									loading="lazy"
-								/>
+							<div class="clay-sm tone-white grid size-16 place-items-center">
+								<img src={skill.icon} alt="" class="size-8 object-contain" loading="lazy" />
 							</div>
-							<p class="mt-4 text-sm font-medium">{skill.name}</p>
-							<p class="text-xs text-subtle">{skill.category}</p>
+							<p class="mt-4 font-extrabold">{skill.name}</p>
+							<p class="text-sm">{skill.category}</p>
 						</div>
 					</li>
 				{/each}
@@ -75,25 +78,25 @@
 		</div>
 
 		<div class="mt-20">
-			<p class="mb-6 font-mono text-xs tracking-[0.2em] text-subtle uppercase" data-reveal>
-				Additional expertise
-			</p>
-			<div class="grid gap-4 md:grid-cols-3">
+			<h3 class="mb-6 text-2xl font-semibold" data-reveal>Additional expertise</h3>
+			<div class="grid gap-6 md:grid-cols-3">
 				{#each expertise as group, i (group.title)}
 					<div data-reveal style="--d: {i * 120}ms">
-						<article class="card spotlight h-full p-7" data-spotlight>
+						<article class="clay h-full p-7">
 							<div class="flex items-center gap-3">
 								<div
-									class="grid size-10 place-items-center rounded-xl border border-accent/20 bg-accent/10 text-accent"
+									class="clay-sm grid size-12 shrink-0 place-items-center rounded-2xl! {expertiseTones[
+										i
+									]}"
 								>
 									<Icon name={group.icon} class="size-[18px]" />
 								</div>
-								<h3 class="font-semibold">{group.title}</h3>
+								<h4 class="text-xl font-semibold">{group.title}</h4>
 							</div>
 							<ul class="mt-6 space-y-3 text-muted">
 								{#each group.items as item (item)}
 									<li class="flex items-center gap-3">
-										<span class="size-1 rounded-full bg-accent"></span>
+										<span class="size-2 shrink-0 rounded-full bg-accent-2"></span>
 										{item}
 									</li>
 								{/each}

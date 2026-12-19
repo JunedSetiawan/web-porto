@@ -6,20 +6,6 @@
 	import { profile, roles, skills, socials } from '#lib/data.ts';
 
 	let roleIndex = $state(0);
-	let tilt = $state({ x: 0, y: 0 });
-
-	function onTilt(e: PointerEvent) {
-		if (e.pointerType !== 'mouse') return;
-		const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
-		tilt = {
-			x: -((e.clientY - r.top) / r.height - 0.5) * 8,
-			y: ((e.clientX - r.left) / r.width - 0.5) * 8
-		};
-	}
-
-	function resetTilt() {
-		tilt = { x: 0, y: 0 };
-	}
 
 	onMount(() => {
 		const id = setInterval(() => (roleIndex = (roleIndex + 1) % roles.length), 2800);
@@ -27,215 +13,117 @@
 	});
 </script>
 
-<section id="hero" class="relative isolate flex min-h-svh flex-col justify-center pt-32 pb-12">
-	<!-- Background -->
-	<div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
-		<div
-			class="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,black_20%,transparent_75%)]"
-		></div>
-		<div
-			class="absolute -top-48 left-1/2 h-144 w-240 -translate-x-1/2 animate-aurora rounded-full bg-accent/20 blur-[120px]"
-		></div>
-		<div
-			class="absolute top-1/3 -right-40 size-112 animate-aurora rounded-full bg-accent-2/15 blur-[120px] [animation-delay:-8s]"
-		></div>
-		<div class="absolute inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent to-bg"></div>
-	</div>
-
-	<div class="container-wide grid items-center gap-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
+<section id="hero" class="relative flex min-h-svh flex-col justify-center pt-28 pb-12">
+	<div class="container-x grid items-center gap-14 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
 		<!-- Copy -->
 		<div>
-			<div data-reveal>
-				<span
-					class="inline-flex items-center gap-2.5 rounded-full border border-line bg-surface/60 py-1.5 pr-4 pl-2 text-xs text-muted backdrop-blur"
-				>
-					<span class="relative flex size-2.5">
-						<span class="absolute inset-0 animate-ping rounded-full bg-emerald-400/70"></span>
-						<span class="relative size-2.5 rounded-full bg-emerald-400"></span>
-					</span>
-					Currently at Iconix Software · open to work & freelance
-				</span>
-			</div>
+			<p
+				class="well inline-flex items-center gap-2.5 rounded-full px-4 py-2 text-sm font-bold text-muted"
+				data-reveal
+			>
+				<span class="size-2.5 shrink-0 rounded-full bg-live"></span>
+				Currently at Iconix Software · open to work & freelance
+			</p>
 
-			<h1 class="mt-8 font-semibold tracking-tighter">
-				<span class="block text-2xl font-normal tracking-tight text-muted sm:text-3xl">
-					<span
-						class="inline-block overflow-hidden pb-1 align-bottom"
-						data-reveal="mask"
-						style="--d: 100ms"
-					>
-						<span class="inline-block">Hi, I'm</span>
-					</span>
-				</span>
-				<span class="mt-2 block text-3xl leading-[0.95] sm:text-7xl lg:text-8xl">
-					<span
-						class="inline-block overflow-hidden pb-2 align-bottom"
-						data-reveal="mask"
-						style="--d: 200ms"
-					>
-						<span class="inline-block">Juned</span>
-					</span>
-					<span
-						class="inline-block overflow-hidden pb-2 align-bottom"
-						data-reveal="mask"
-						style="--d: 300ms"
-					>
-						<span class="text-accent-gradient inline-block"> Setiawan Suyadi</span>
-					</span>
+			<h1 class="mt-5 font-semibold" data-reveal style="--d: 100ms">
+				<span class="block text-2xl font-medium text-muted sm:text-3xl">Hi, I'm</span>
+				<span class="mt-1 block text-5xl leading-[1.02] sm:text-7xl">
+					Juned <span class="text-accent sm:block">Setiawan Suyadi</span>
 				</span>
 			</h1>
 
-			<p
-				class="mt-6 flex flex-wrap items-baseline gap-x-2 text-xl text-muted sm:text-2xl"
-				data-reveal
-				style="--d: 450ms"
-			>
-				<span>Laravel web development enthusiast & full-stack developer building</span>
-				<span class="relative inline-grid overflow-hidden font-medium text-fg">
+			<div class="mt-5 text-xl text-muted sm:text-2xl" data-reveal style="--d: 200ms">
+				<p>Laravel web development enthusiast & full-stack developer building</p>
+				<p class="grid min-h-[2lh] overflow-hidden font-extrabold text-fg sm:min-h-[1lh]">
 					{#key roleIndex}
 						<span
-							class="col-start-1 row-start-1 whitespace-nowrap"
+							class="col-start-1 row-start-1"
 							in:fly={{ y: '100%', duration: 700, easing: expoOut }}
 							out:fly={{ y: '-100%', duration: 700, easing: expoOut }}
 						>
 							{roles[roleIndex]}
 						</span>
 					{/key}
-				</span>
-			</p>
+				</p>
+			</div>
 
-			<p
-				class="mt-6 max-w-xl text-base text-pretty text-muted sm:text-lg"
-				data-reveal
-				style="--d: 550ms"
-			>
+			<p class="mt-4 max-w-xl text-lg text-pretty text-muted" data-reveal style="--d: 300ms">
 				Skilled Laravel developer with a background in web application development and a passion for
 				creating efficient and innovative solutions — experienced in database design, teamwork, and
 				continuously learning the latest technology.
 			</p>
 
 			<div
-				class="mt-10 flex flex-wrap items-center gap-3"
+				class="mt-7 flex flex-wrap items-center gap-4"
 				data-reveal-instant
 				data-reveal
-				style="--d: 650ms"
+				style="--d: 400ms"
 			>
-				<a href="#portfolio" class="btn btn-primary group">
-					View my work
-					<Icon name="arrow-right" class="size-4 transition-transform group-hover:translate-x-1" />
-				</a>
-				<a href="#contact" class="btn btn-ghost">Get in touch</a>
-			</div>
-
-			<div class="mt-10 flex items-center gap-3" data-reveal-instant data-reveal style="--d: 750ms">
-				{#each socials as social (social.label)}
-					<a
-						href={social.href}
-						target={social.href.startsWith('http') ? '_blank' : undefined}
-						rel="noopener noreferrer"
-						class="icon-btn"
-						aria-label={social.label}
-					>
-						<Icon name={social.icon} class="size-[18px]" />
-					</a>
-				{/each}
-				<span class="ml-2 hidden items-center gap-1.5 text-sm text-subtle sm:inline-flex">
-					<Icon name="map-pin" class="size-4" />
-					Based in {profile.location}
-				</span>
+				<a href="#portfolio" class="btn btn-primary clay-press">View my work</a>
+				<a href="#contact" class="btn btn-soft clay-press">Get in touch</a>
+				<div class="flex gap-3">
+					{#each socials as social (social.label)}
+						<a
+							href={social.href}
+							target={social.href.startsWith('http') ? '_blank' : undefined}
+							rel="noopener noreferrer"
+							class="icon-btn clay-press"
+							aria-label={social.label}
+						>
+							<Icon name={social.icon} class="size-5" />
+						</a>
+					{/each}
+				</div>
 			</div>
 		</div>
 
-		<!-- Portrait -->
+		<!-- Portrait: the cut-out photo rises out of a clay block -->
 		<div
-			class="relative mx-auto w-full max-w-60 sm:max-w-68 lg:mr-6 lg:max-w-76"
+			class="relative mx-auto w-full max-w-72 sm:max-w-84 lg:max-w-none"
 			data-reveal="scale"
-			style="--d: 300ms"
+			style="--d: 200ms"
 		>
-			<!-- soft glow -->
-			<div
-				class="absolute -inset-8 -z-10 rounded-[3rem] bg-linear-to-tr from-accent/30 via-accent-2/15 to-transparent opacity-80 blur-3xl"
-				aria-hidden="true"
-			></div>
-
-			<!-- svelte-ignore a11y_no_static_element_interactions -->
-			<div class="relative [perspective:1200px]" onpointermove={onTilt} onpointerleave={resetTilt}>
-				<div
-					class="relative transition-transform duration-500 ease-out [transform-style:preserve-3d]"
-					style="transform: rotateX({tilt.x}deg) rotateY({tilt.y}deg)"
-				>
-					<!-- offset outline frame -->
-					<div
-						class="absolute inset-0 translate-x-4 translate-y-4 rounded-[2.25rem] border border-line-strong"
-						aria-hidden="true"
-					>
-						<span class="absolute -top-1 -left-1 size-2 rounded-full bg-accent"></span>
-						<span class="absolute -right-1 -bottom-1 size-2 rounded-full bg-accent-2"></span>
-					</div>
-
-					<!-- photo with animated gradient border -->
-					<div
-						class="relative overflow-hidden rounded-[2.25rem] p-[1.5px] shadow-2xl shadow-black/20"
-					>
-						<div
-							class="absolute top-1/2 left-1/2 size-[200%] -translate-x-1/2 -translate-y-1/2 animate-spin-slow bg-[conic-gradient(from_0deg,transparent_0deg,var(--accent)_70deg,var(--accent-2)_120deg,transparent_180deg)]"
-							aria-hidden="true"
-						></div>
-						<div class="group relative overflow-hidden rounded-[calc(2.25rem-1.5px)] bg-elevated">
-							<img
-								src={profile.photo}
-								alt={profile.name}
-								class="aspect-4/5 w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-								fetchpriority="high"
-							/>
-							<div
-								class="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent"
-								aria-hidden="true"
-							></div>
-
-							<!-- caption -->
-							<div
-								class="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-2xl border border-white/15 bg-black/30 px-4 py-3 text-white backdrop-blur-md"
-							>
-								<div class="min-w-0">
-									<p class="truncate text-sm font-semibold">{profile.name}</p>
-									<p class="truncate text-xs text-white/70">
-										Full-Stack Developer · {profile.location}
-									</p>
-								</div>
-								<span
-									class="grid size-9 shrink-0 place-items-center rounded-full bg-white text-black"
-									aria-hidden="true"
-								>
-									<Icon name="code" class="size-4" strokeWidth={2} />
-								</span>
-							</div>
-						</div>
-					</div>
+			<div class="relative">
+				<div class="clay tone-sky absolute inset-x-0 top-[16%] bottom-0 rounded-[56px]!"></div>
+				<div class="relative overflow-hidden rounded-b-[56px]">
+					<img
+						src={profile.photo}
+						alt={profile.name}
+						width="1024"
+						height="1024"
+						class="aspect-square w-full object-cover"
+						fetchpriority="high"
+					/>
 				</div>
 			</div>
+			<p
+				class="clay-sm relative mx-auto -mt-7 flex w-fit items-center gap-2 rounded-full! px-5 py-3 font-extrabold"
+			>
+				<Icon name="map-pin" class="size-5 text-accent" strokeWidth={2.25} />
+				{profile.location}
+			</p>
 		</div>
 	</div>
 
 	<!-- Tech marquee -->
-	<div class="container-wide mt-20 lg:mt-28" data-reveal style="--d: 900ms">
-		<p class="mb-6 text-center font-mono text-xs tracking-[0.2em] text-subtle uppercase">
-			Technologies I work with
-		</p>
+	<div class="container-x mt-16" data-reveal style="--d: 500ms">
+		<h2 class="text-center text-lg font-semibold text-muted">Technologies I work with</h2>
 		<div
-			class="group relative flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]"
+			class="group relative flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] py-6"
 		>
 			{#each [0, 1] as copy (copy)}
 				<ul
-					class="flex shrink-0 animate-marquee items-center gap-12 pr-12 group-hover:[animation-play-state:paused]"
+					class="flex shrink-0 animate-marquee items-center gap-5 pr-5 group-hover:[animation-play-state:paused]"
 					aria-hidden={copy === 1}
 				>
 					{#each skills as skill (skill.name)}
-						<li class="flex items-center gap-2.5 text-sm whitespace-nowrap text-muted">
+						<li
+							class="clay-sm flex items-center gap-2.5 rounded-full! px-5 py-3 font-bold whitespace-nowrap"
+						>
 							<img
 								src={skill.icon}
 								alt=""
-								class="size-6 object-contain opacity-80 {skill.invertDark ? 'dark:invert' : ''}"
+								class="size-6 object-contain {skill.invertDark ? 'dark:invert' : ''}"
 								loading="lazy"
 							/>
 							{skill.name}

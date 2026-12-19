@@ -3,11 +3,13 @@
 	import SectionHeading from './SectionHeading.svelte';
 	import { countUp } from '#lib/actions.ts';
 	import { profile, stats, values } from '#lib/data.ts';
+
+	const tones = ['tone-sky', 'tone-rose', 'tone-butter', 'tone-mint'];
 </script>
 
 <section id="about" class="section">
 	<div class="container-x">
-		<SectionHeading eyebrow="About" title="Turning ideas into" highlight="reliable web products." />
+		<SectionHeading title="Turning ideas into" highlight="reliable web products." />
 
 		<div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
 			<div class="space-y-6 text-lg leading-relaxed text-muted lg:col-span-7">
@@ -19,8 +21,8 @@
 				<p data-reveal style="--d: 100ms">
 					At Iconix, I led the Laravel 12 rebuild of a multi-branch beauty clinic management SaaS —
 					migrating legacy data, building modules from the front desk to cashier, pharmacy, and
-					finance, integrating services like SatuSehat, Accurate, payment gateways, and WhatsApp, and
-					automating deployments across multiple servers.
+					finance, integrating services like SatuSehat, Accurate, payment gateways, and WhatsApp,
+					and automating deployments across multiple servers.
 				</p>
 				<p data-reveal style="--d: 200ms">
 					My journey began with a fascination for computers, which grew into a passion for building
@@ -30,18 +32,16 @@
 				</p>
 			</div>
 
-			<dl class="grid grid-cols-2 gap-3 self-start lg:col-span-5">
+			<dl class="grid grid-cols-2 gap-4 self-start sm:gap-5 lg:col-span-5">
 				{#each stats as stat, i (stat.label)}
 					<div data-reveal="scale" style="--d: {i * 90}ms">
-						<div class="card spotlight h-full p-6" data-spotlight>
+						<div class="clay h-full p-6 {tones[i]}">
 							<dt class="sr-only">{stat.label}</dt>
 							<dd>
-								<span class="text-4xl font-semibold tracking-tight md:text-5xl">
-									<span use:countUp={stat.value}>{stat.value}</span><span class="text-accent"
-										>{stat.suffix}</span
-									>
+								<span class="font-display text-5xl font-semibold md:text-6xl">
+									<span use:countUp={stat.value}>{stat.value}</span><span>{stat.suffix}</span>
 								</span>
-								<span class="mt-2 block text-sm text-muted">{stat.label}</span>
+								<span class="mt-1 block font-bold">{stat.label}</span>
 							</dd>
 						</div>
 					</div>
@@ -50,19 +50,15 @@
 		</div>
 
 		<div class="mt-20">
-			<p class="mb-6 font-mono text-xs tracking-[0.2em] text-subtle uppercase" data-reveal>
-				Core values
-			</p>
-			<div class="grid gap-4 md:grid-cols-3">
+			<h3 class="mb-6 text-2xl font-semibold" data-reveal>Core values</h3>
+			<div class="grid gap-6 md:grid-cols-3">
 				{#each values as value, i (value.title)}
 					<div data-reveal style="--d: {i * 120}ms">
-						<article class="card spotlight group h-full p-7" data-spotlight>
-							<div
-								class="grid size-11 place-items-center rounded-xl border border-accent/20 bg-accent/10 text-accent transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6"
-							>
-								<Icon name={value.icon} />
+						<article class="clay h-full p-7">
+							<div class="clay-sm grid size-14 place-items-center {tones[i]}">
+								<Icon name={value.icon} class="size-6" strokeWidth={2} />
 							</div>
-							<h3 class="mt-6 text-lg font-semibold">{value.title}</h3>
+							<h4 class="mt-6 text-xl font-semibold">{value.title}</h4>
 							<p class="mt-2 text-muted">{value.text}</p>
 						</article>
 					</div>

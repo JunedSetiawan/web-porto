@@ -16,8 +16,6 @@
 			: []
 	);
 
-	const pad = (n: number) => String(n).padStart(2, '0');
-
 	function open(project: Project) {
 		active = project;
 		shot = 0;
@@ -39,91 +37,57 @@
 	}
 </script>
 
-{#snippet browserFrame(project: Project, tall: boolean)}
-	<div
-		class="relative overflow-hidden border-line bg-elevated {tall
-			? 'aspect-16/10 lg:aspect-auto lg:h-full lg:min-h-80'
-			: 'aspect-16/10'}"
-	>
-		<div
-			class="absolute inset-x-0 top-0 z-10 flex h-8 items-center gap-1.5 border-b border-line bg-surface/85 px-4 backdrop-blur"
-		>
-			<span class="size-2.5 rounded-full bg-line-strong"></span>
-			<span class="size-2.5 rounded-full bg-line-strong"></span>
-			<span class="size-2.5 rounded-full bg-line-strong"></span>
-		</div>
-		<img
-			src={project.image}
-			alt={project.title}
-			class="absolute inset-0 size-full object-cover object-top pt-8 transition-transform duration-1000 ease-out group-hover:scale-[1.05]"
-			loading="lazy"
-		/>
-		<div
-			class="absolute inset-0 z-10 grid place-items-center bg-bg/40 opacity-0 backdrop-blur-[2px] transition-opacity duration-500 group-hover:opacity-100"
-		>
-			<span
-				class="inline-flex translate-y-3 items-center gap-2 rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-bg transition-transform duration-500 group-hover:translate-y-0"
-			>
-				View project <Icon name="arrow-up-right" class="size-4" />
-			</span>
-		</div>
-	</div>
-{/snippet}
-
 <section id="portfolio" class="section">
 	<div class="container-x">
 		<SectionHeading
-			eyebrow="Selected work"
 			title="Projects I've"
 			highlight="built."
 			description="A showcase of my recent projects demonstrating expertise in full-stack development, modern web technologies, and user-centered design principles."
 		/>
 
-		<div class="grid gap-5 md:grid-cols-2">
+		<div class="grid gap-7 md:grid-cols-2">
 			{#each projects as project, i (project.title)}
 				{@const featured = i === 0}
 				<div class={featured ? 'md:col-span-2' : ''} data-reveal style="--d: {(i % 2) * 120}ms">
 					<button
 						type="button"
-						class="card spotlight group block h-full w-full overflow-hidden text-left {featured
-							? 'lg:grid lg:grid-cols-[1.35fr_1fr]'
+						class="clay clay-press flex h-full w-full flex-col p-4 text-left {featured
+							? 'lg:grid lg:grid-cols-[1.35fr_1fr] lg:items-center'
 							: ''}"
-						data-spotlight
 						onclick={() => open(project)}
 					>
-						<div class="border-line {featured ? 'border-b lg:border-r lg:border-b-0' : 'border-b'}">
-							{@render browserFrame(project, featured)}
-						</div>
-						<div class="flex flex-col p-6 md:p-7 {featured ? 'lg:justify-center lg:p-10' : ''}">
-							<div class="flex items-center justify-between font-mono text-xs text-subtle">
-								<span>{pad(i + 1)} / {pad(projects.length)}</span>
-								<span class="inline-flex items-center gap-1.5">
-									{#if project.status === 'Live'}
-										<span class="size-1.5 animate-pulse rounded-full bg-emerald-400"></span>
-									{/if}
-									{project.category}
-								</span>
-							</div>
-							<h3
-								class="mt-4 font-semibold tracking-tight transition-colors duration-300 group-hover:text-accent {featured
-									? 'text-2xl lg:text-3xl'
-									: 'text-xl'}"
-							>
+						<img
+							src={project.image}
+							alt=""
+							class="aspect-16/10 w-full rounded-[22px] bg-well object-cover object-left-top"
+							loading="lazy"
+						/>
+						<div class="flex grow flex-col p-3 pt-6 {featured ? 'lg:p-8' : ''}">
+							<p class="flex items-center gap-3 text-sm font-bold text-subtle">
+								{project.category}
+								{#if project.status === 'Live'}
+									<span class="inline-flex items-center gap-1.5 text-live">
+										<span class="size-2 rounded-full bg-live"></span>
+										Live
+									</span>
+								{/if}
+							</p>
+							<h3 class="mt-2 font-semibold {featured ? 'text-3xl lg:text-4xl' : 'text-2xl'}">
 								{project.title}
 							</h3>
-							<p class="mt-1 text-sm text-subtle">{project.subtitle}</p>
-							<p
-								class="mt-4 text-sm leading-relaxed text-muted {featured
-									? 'line-clamp-4'
-									: 'line-clamp-2'}"
-							>
+							<p class="mt-3 text-muted {featured ? 'line-clamp-4' : 'line-clamp-2'}">
 								{project.description}
 							</p>
-							<div class="mt-6 flex flex-wrap gap-2">
+							<div class="mt-5 flex flex-wrap gap-2">
 								{#each project.tech as tech (tech)}
 									<span class="chip">{tech}</span>
 								{/each}
 							</div>
+							<span
+								class="mt-auto inline-flex items-center gap-1.5 pt-6 font-extrabold text-accent"
+							>
+								View project <Icon name="arrow-up-right" class="size-4" strokeWidth={2.5} />
+							</span>
 						</div>
 					</button>
 				</div>
@@ -135,14 +99,10 @@
 				href={socials[0].href}
 				target="_blank"
 				rel="noopener noreferrer"
-				class="btn btn-ghost group"
+				class="btn btn-soft clay-press"
 			>
 				<Icon name="github" class="size-4" />
 				More on GitHub
-				<Icon
-					name="arrow-up-right"
-					class="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-				/>
 			</a>
 		</div>
 	</div>
@@ -158,27 +118,27 @@
 >
 	{#if active}
 		<div class="flex max-h-[92dvh] flex-col">
-			<header class="flex items-start justify-between gap-4 border-b border-line p-5 md:px-7">
+			<header class="flex items-start justify-between gap-4 p-6 md:px-8">
 				<div>
-					<p class="font-mono text-xs tracking-widest text-accent uppercase">{active.category}</p>
-					<h3
-						id="project-dialog-title"
-						class="mt-1.5 text-xl font-semibold tracking-tight md:text-2xl"
-					>
+					<p class="text-sm font-bold text-accent">{active.category}</p>
+					<h3 id="project-dialog-title" class="mt-1 text-2xl font-semibold md:text-3xl">
 						{active.title}
 					</h3>
-					<p class="text-sm text-muted">{active.subtitle}</p>
+					<p class="text-muted">{active.subtitle}</p>
 				</div>
-				<button type="button" class="icon-btn shrink-0" onclick={close} aria-label="Close">
+				<button
+					type="button"
+					class="icon-btn clay-press shrink-0"
+					onclick={close}
+					aria-label="Close"
+				>
 					<Icon name="x" class="size-[18px]" />
 				</button>
 			</header>
 
 			<div class="overflow-y-auto overscroll-contain">
-				<div class="p-5 md:px-7">
-					<div
-						class="relative aspect-video overflow-hidden rounded-xl border border-line bg-elevated"
-					>
+				<div class="px-6 md:px-8">
+					<div class="relative aspect-video overflow-hidden rounded-3xl bg-well">
 						{#key `${active.title}-${shot}`}
 							<img
 								src={gallery[shot].image}
@@ -190,7 +150,7 @@
 						{#if gallery.length > 1}
 							<button
 								type="button"
-								class="icon-btn absolute top-1/2 left-3 -translate-y-1/2 bg-bg/70 backdrop-blur"
+								class="icon-btn absolute top-1/2 left-3 -translate-y-1/2"
 								onclick={() => go(-1)}
 								aria-label="Previous screenshot"
 							>
@@ -198,14 +158,14 @@
 							</button>
 							<button
 								type="button"
-								class="icon-btn absolute top-1/2 right-3 -translate-y-1/2 bg-bg/70 backdrop-blur"
+								class="icon-btn absolute top-1/2 right-3 -translate-y-1/2"
 								onclick={() => go(1)}
 								aria-label="Next screenshot"
 							>
 								<Icon name="chevron-right" class="size-5" />
 							</button>
 							<span
-								class="absolute right-3 bottom-3 rounded-full bg-bg/70 px-3 py-1 font-mono text-xs text-muted backdrop-blur"
+								class="absolute right-3 bottom-3 rounded-full bg-surface px-3 py-1 text-xs font-bold text-muted"
 							>
 								{shot + 1} / {gallery.length}
 							</span>
@@ -218,7 +178,7 @@
 							{#each gallery as item, i (item.image)}
 								<button
 									type="button"
-									class="shrink-0 overflow-hidden rounded-lg border-2 transition-all duration-300 {i ===
+									class="shrink-0 overflow-hidden rounded-2xl border-3 transition-all duration-300 {i ===
 									shot
 										? 'border-accent'
 										: 'border-transparent opacity-50 hover:opacity-100'}"
@@ -228,7 +188,7 @@
 									<img
 										src={item.image}
 										alt=""
-										class="h-14 w-24 object-cover object-top"
+										class="h-14 w-24 object-cover object-left-top"
 										loading="lazy"
 									/>
 								</button>
@@ -237,14 +197,14 @@
 					{/if}
 				</div>
 
-				<div class="grid gap-8 border-t border-line p-5 md:grid-cols-[1fr_14rem] md:px-7 md:py-6">
+				<div class="grid gap-8 p-6 md:grid-cols-[1fr_14rem] md:px-8">
 					<div>
-						<p class="font-mono text-xs tracking-widest text-subtle uppercase">Overview</p>
+						<h4 class="text-lg font-semibold">Overview</h4>
 						<p class="mt-3 leading-relaxed text-muted">{active.description}</p>
 					</div>
 					<div class="space-y-6">
 						<div>
-							<p class="font-mono text-xs tracking-widest text-subtle uppercase">Stack</p>
+							<h4 class="text-lg font-semibold">Stack</h4>
 							<div class="mt-3 flex flex-wrap gap-2">
 								{#each active.tech as tech (tech)}
 									<span class="chip">{tech}</span>
@@ -252,12 +212,10 @@
 							</div>
 						</div>
 						<div>
-							<p class="font-mono text-xs tracking-widest text-subtle uppercase">Status</p>
+							<h4 class="text-lg font-semibold">Status</h4>
 							<p class="mt-2 inline-flex items-center gap-2 text-sm">
 								<span
-									class="size-2 rounded-full {active.status === 'Live'
-										? 'bg-emerald-400'
-										: 'bg-accent'}"
+									class="size-2 rounded-full {active.status === 'Live' ? 'bg-live' : 'bg-accent'}"
 								></span>
 								{active.status}
 							</p>
@@ -266,13 +224,13 @@
 				</div>
 			</div>
 
-			<footer class="flex flex-wrap gap-3 border-t border-line p-5 md:px-7">
+			<footer class="flex flex-wrap gap-4 p-6 pt-3 md:px-8">
 				{#if active.links.demo}
 					<a
 						href={active.links.demo}
 						target="_blank"
 						rel="noopener noreferrer"
-						class="btn btn-primary h-11"
+						class="btn btn-primary clay-press"
 					>
 						<Icon name="external" class="size-4" />
 						Live site
@@ -283,7 +241,7 @@
 						href={active.links.github}
 						target="_blank"
 						rel="noopener noreferrer"
-						class="btn h-11 {active.links.demo ? 'btn-ghost' : 'btn-primary'}"
+						class="btn clay-press {active.links.demo ? 'btn-soft' : 'btn-primary'}"
 					>
 						<Icon name="github" class="size-4" />
 						Source code
