@@ -8,29 +8,11 @@
 	const [send, receive] = crossfade({ duration: 500, easing: expoOut });
 
 	let menuOpen = $state(false);
-	let scrolled = $state(false);
-	let progress = $state(0);
 	let active = $state('');
-	let dark = $state(true);
+	let dark = $state(false);
 
 	onMount(() => {
 		dark = document.documentElement.classList.contains('dark');
-
-		let ticking = false;
-		const update = () => {
-			const max = document.documentElement.scrollHeight - innerHeight;
-			scrolled = scrollY > 24;
-			progress = max > 0 ? Math.min(1, scrollY / max) : 0;
-			ticking = false;
-		};
-		const onScroll = () => {
-			if (ticking) return;
-			ticking = true;
-			requestAnimationFrame(update);
-		};
-		update();
-		addEventListener('scroll', onScroll, { passive: true });
-		addEventListener('resize', onScroll, { passive: true });
 
 		// Scrollspy: highlight the section crossing the middle of the viewport.
 		const io = new IntersectionObserver(
@@ -44,11 +26,7 @@
 			if (el) io.observe(el);
 		}
 
-		return () => {
-			removeEventListener('scroll', onScroll);
-			removeEventListener('resize', onScroll);
-			io.disconnect();
-		};
+		return () => io.disconnect();
 	});
 
 	function applyTheme(next: boolean) {
@@ -88,41 +66,30 @@
 	}
 </script>
 
-<div
-	class="fixed inset-x-0 top-0 z-60 h-0.5 origin-left bg-linear-to-r from-accent to-accent-2"
-	style="transform: scaleX({progress})"
-	aria-hidden="true"
-></div>
-
-<header
-	class="fixed inset-x-0 top-0 z-50 transition-[padding] duration-500 {scrolled ? 'pt-3' : 'pt-5'}"
->
-	<div class="container-wide">
+<header class="fixed inset-x-0 top-0 z-50 pt-4 md:pt-8">
+	<div class="container-x">
 		<div
-			class="flex h-14 items-center justify-between gap-4 rounded-full border pr-2 pl-4 transition-all duration-500 {scrolled ||
-			menuOpen
-				? 'border-line bg-bg/70 shadow-xl shadow-black/5 backdrop-blur-xl'
-				: 'border-transparent'}"
+			class="clay flex h-16 items-center justify-between gap-4 rounded-full pr-2 pl-6 md:h-20 md:pr-3 md:pl-7"
 		>
-			<a href="#hero" class="flex items-center gap-2.5" aria-label="Back to top">
-				<img src="/logo.png" alt="" class="h-7 w-auto" />
+			<a href="#hero" aria-label="Back to top">
+				<img src="/logo.png" alt="" class="h-8 w-auto max-w-none" />
 			</a>
 
 			<nav class="hidden md:block" aria-label="Primary">
-				<ul class="flex items-center gap-1">
+				<ul class="flex items-center">
 					{#each navItems as item (item.id)}
 						<li>
 							<a
 								href="#{item.id}"
-								class="relative isolate block rounded-full px-4 py-2 text-sm transition-colors duration-300 {active ===
+								class="relative isolate block rounded-full px-4 py-2 text-[15px] font-bold transition-colors duration-300 lg:px-5 {active ===
 								item.id
-									? 'text-fg'
-									: 'text-muted hover:text-fg'}"
+									? ''
+									: 'hover:text-secondary'}"
 								aria-current={active === item.id ? 'true' : undefined}
 							>
 								{#if active === item.id}
 									<span
-										class="absolute inset-0 -z-10 rounded-full border border-line bg-elevated"
+										class="well absolute inset-0 -z-10 rounded-full"
 										in:receive={{ key: 'nav' }}
 										out:send={{ key: 'nav' }}
 									></span>
@@ -134,56 +101,48 @@
 				</ul>
 			</nav>
 
-			<div class="flex items-center gap-1.5">
+			<div class="flex items-center gap-2.5">
 				<button
 					type="button"
-					class="grid size-10 place-items-center overflow-hidden rounded-full text-muted transition-colors hover:bg-elevated hover:text-fg"
+					class="round clay-sm press overflow-hidden"
 					onclick={toggleTheme}
 					aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
 				>
 					{#key dark}
-						<span
-							class="col-start-1 row-start-1"
-							in:fly={{ y: 14, duration: 450, easing: expoOut }}
-						>
-							<Icon name={dark ? 'sun' : 'moon'} class="size-[18px]" />
+						<span in:fly={{ y: 14, duration: 450, easing: expoOut }}>
+							<Icon name={dark ? 'sun' : 'moon'} class="size-[18px]" strokeWidth={2} />
 						</span>
 					{/key}
 				</button>
 
-				<a href="#contact" class="btn btn-primary hidden h-10 px-5 sm:inline-flex">Let's talk</a>
+				<a href="#contact" class="btn press hidden fill-primary lg:inline-flex">Let's talk</a>
 
 				<button
 					type="button"
-					class="grid size-10 place-items-center rounded-full text-muted transition-colors hover:bg-elevated hover:text-fg md:hidden"
+					class="round clay-sm press md:hidden"
 					onclick={() => (menuOpen = !menuOpen)}
 					aria-label="Toggle menu"
 					aria-expanded={menuOpen}
 				>
-					<Icon name={menuOpen ? 'x' : 'menu'} />
+					<Icon name={menuOpen ? 'x' : 'menu'} strokeWidth={2} />
 				</button>
 			</div>
 		</div>
 
 		{#if menuOpen}
 			<nav
-				class="mt-2 rounded-3xl border border-line bg-bg/90 p-2 shadow-2xl shadow-black/10 backdrop-blur-xl md:hidden"
+				class="clay mt-3 rounded-[32px] p-4 md:hidden"
 				aria-label="Mobile"
 				transition:fly={{ y: -10, duration: 350, easing: expoOut }}
 			>
-				{#each navItems as item, i (item.id)}
+				{#each navItems as item (item.id)}
 					<a
 						href="#{item.id}"
-						class="flex items-center justify-between rounded-2xl px-4 py-3.5 text-lg transition-colors hover:bg-elevated {active ===
-						item.id
-							? 'text-fg'
-							: 'text-muted'}"
-						onclick={() => (menuOpen = false)}
-						in:fly={{ y: 10, duration: 400, delay: 40 * i, easing: expoOut }}
+						class="block rounded-2xl px-4 py-3 text-lg font-bold {active === item.id
+							? 'text-primary'
+							: ''}"
+						onclick={() => (menuOpen = false)}>{item.label}</a
 					>
-						{item.label}
-						<Icon name="arrow-up-right" class="size-4 text-subtle" />
-					</a>
 				{/each}
 			</nav>
 		{/if}

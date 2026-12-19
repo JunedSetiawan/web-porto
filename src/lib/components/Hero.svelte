@@ -1,248 +1,135 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
-	import { fly } from 'svelte/transition';
-	import { expoOut } from 'svelte/easing';
 	import Icon from './Icon.svelte';
-	import { profile, roles, skills, socials } from '#lib/data.ts';
-
-	let roleIndex = $state(0);
-	let tilt = $state({ x: 0, y: 0 });
-
-	function onTilt(e: PointerEvent) {
-		if (e.pointerType !== 'mouse') return;
-		const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
-		tilt = {
-			x: -((e.clientY - r.top) / r.height - 0.5) * 8,
-			y: ((e.clientX - r.left) / r.width - 0.5) * 8
-		};
-	}
-
-	function resetTilt() {
-		tilt = { x: 0, y: 0 };
-	}
-
-	onMount(() => {
-		const id = setInterval(() => (roleIndex = (roleIndex + 1) % roles.length), 2800);
-		return () => clearInterval(id);
-	});
+	import Typing from './Typing.svelte';
+	import { profile, roles } from '#lib/data.ts';
 </script>
 
-<section id="hero" class="relative isolate flex min-h-svh flex-col justify-center pt-32 pb-12">
-	<!-- Background -->
-	<div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
-		<div
-			class="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,black_20%,transparent_75%)]"
-		></div>
-		<div
-			class="absolute -top-48 left-1/2 h-144 w-240 -translate-x-1/2 animate-aurora rounded-full bg-accent/20 blur-[120px]"
-		></div>
-		<div
-			class="absolute top-1/3 -right-40 size-112 animate-aurora rounded-full bg-accent-2/15 blur-[120px] [animation-delay:-8s]"
-		></div>
-		<div class="absolute inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent to-bg"></div>
-	</div>
-
-	<div class="container-wide grid items-center gap-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
-		<!-- Copy -->
+<section id="hero" class="overflow-x-clip pt-32 md:pt-40 lg:pt-44">
+	<div class="container-x grid items-center gap-12 lg:grid-cols-[1fr_auto] lg:gap-16 lg:pr-14">
 		<div>
-			<div data-reveal>
-				<span
-					class="inline-flex items-center gap-2.5 rounded-full border border-line bg-surface/60 py-1.5 pr-4 pl-2 text-xs text-muted backdrop-blur"
-				>
-					<span class="relative flex size-2.5">
-						<span class="absolute inset-0 animate-ping rounded-full bg-emerald-400/70"></span>
-						<span class="relative size-2.5 rounded-full bg-emerald-400"></span>
-					</span>
-					Currently at Iconix Software · open to work & freelance
-				</span>
-			</div>
+			<p class="flex items-center gap-3 text-[15px] font-medium text-muted" data-reveal>
+				<span class="size-3 shrink-0 rounded-full fill-primary shadow-none!"></span>
+				Open to work and freelance
+			</p>
 
-			<h1 class="mt-8 font-semibold tracking-tighter">
-				<span class="block text-2xl font-normal tracking-tight text-muted sm:text-3xl">
-					<span
-						class="inline-block overflow-hidden pb-1 align-bottom"
-						data-reveal="mask"
-						style="--d: 100ms"
-					>
-						<span class="inline-block">Hi, I'm</span>
-					</span>
-				</span>
-				<span class="mt-2 block text-3xl leading-[0.95] sm:text-7xl lg:text-8xl">
-					<span
-						class="inline-block overflow-hidden pb-2 align-bottom"
-						data-reveal="mask"
-						style="--d: 200ms"
-					>
-						<span class="inline-block">Juned</span>
-					</span>
-					<span
-						class="inline-block overflow-hidden pb-2 align-bottom"
-						data-reveal="mask"
-						style="--d: 300ms"
-					>
-						<span class="text-accent-gradient inline-block"> Setiawan Suyadi</span>
-					</span>
-				</span>
+			<h1
+				class="mt-6 text-[clamp(2rem,10.6vw,2.625rem)] leading-[1.12] font-extrabold tracking-[-0.035em] sm:text-6xl lg:text-[72px] lg:leading-[78px]"
+				data-reveal
+				style="--d: 80ms"
+			>
+				<span class="block">Juned</span>
+				<span class="block text-primary">Setiawan Suyadi</span>
 			</h1>
 
-			<p
-				class="mt-6 flex flex-wrap items-baseline gap-x-2 text-xl text-muted sm:text-2xl"
-				data-reveal
-				style="--d: 450ms"
-			>
-				<span>Laravel web development enthusiast & full-stack developer building</span>
-				<span class="relative inline-grid overflow-hidden font-medium text-fg">
-					{#key roleIndex}
-						<span
-							class="col-start-1 row-start-1 whitespace-nowrap"
-							in:fly={{ y: '100%', duration: 700, easing: expoOut }}
-							out:fly={{ y: '-100%', duration: 700, easing: expoOut }}
-						>
-							{roles[roleIndex]}
-						</span>
-					{/key}
-				</span>
-			</p>
-
-			<p
-				class="mt-6 max-w-xl text-base text-pretty text-muted sm:text-lg"
-				data-reveal
-				style="--d: 550ms"
-			>
-				Skilled Laravel developer with a background in web application development and a passion for
-				creating efficient and innovative solutions — experienced in database design, teamwork, and
-				continuously learning the latest technology.
-			</p>
-
-			<div
-				class="mt-10 flex flex-wrap items-center gap-3"
-				data-reveal-instant
-				data-reveal
-				style="--d: 650ms"
-			>
-				<a href="#portfolio" class="btn btn-primary group">
-					View my work
-					<Icon name="arrow-right" class="size-4 transition-transform group-hover:translate-x-1" />
-				</a>
-				<a href="#contact" class="btn btn-ghost">Get in touch</a>
+			<div class="mt-6" data-reveal style="--d: 160ms">
+				<p class="text-lg leading-relaxed text-muted md:text-[21px] md:leading-[34px]">
+					Laravel web development enthusiast &
+					<span class="sm:block">full-stack developer building</span>
+				</p>
+				<p
+					class="mt-1.5 min-h-[2lh] text-[22px] leading-[30px] font-bold tracking-[-0.015em] sm:min-h-[1lh] md:text-[27px] md:leading-9"
+				>
+					<Typing words={roles} />
+				</p>
 			</div>
 
-			<div class="mt-10 flex items-center gap-3" data-reveal-instant data-reveal style="--d: 750ms">
-				{#each socials as social (social.label)}
-					<a
-						href={social.href}
-						target={social.href.startsWith('http') ? '_blank' : undefined}
-						rel="noopener noreferrer"
-						class="icon-btn"
-						aria-label={social.label}
-					>
-						<Icon name={social.icon} class="size-[18px]" />
-					</a>
-				{/each}
-				<span class="ml-2 hidden items-center gap-1.5 text-sm text-subtle sm:inline-flex">
-					<Icon name="map-pin" class="size-4" />
-					Based in {profile.location}
-				</span>
+			<div class="mt-6 flex flex-wrap gap-3 md:gap-4" data-reveal style="--d: 240ms">
+				<a href="#work" class="btn press fill-primary">View my work</a>
+				<a href="#contact" class="btn clay-sm press">Get in touch</a>
 			</div>
 		</div>
 
-		<!-- Portrait -->
-		<div
-			class="relative mx-auto w-full max-w-60 sm:max-w-68 lg:mr-6 lg:max-w-76"
-			data-reveal="scale"
-			style="--d: 300ms"
-		>
-			<!-- soft glow -->
+		<div class="mx-auto p-7 lg:p-0" data-reveal style="--d: 200ms">
 			<div
-				class="absolute -inset-8 -z-10 rounded-[3rem] bg-linear-to-tr from-accent/30 via-accent-2/15 to-transparent opacity-80 blur-3xl"
-				aria-hidden="true"
-			></div>
+				class="relative size-[min(15rem,62vw)] animate-[float_7s_ease-in-out_infinite] rounded-full bg-clay sm:size-72 lg:size-90"
+				style="box-shadow: var(--shadow-slab)"
+			>
+				<!-- Orbit: a pressed track around the portrait with clay beads travelling along it -->
+				<div class="track absolute -inset-7 rounded-full lg:-inset-10" aria-hidden="true"></div>
+				<div class="orbit absolute -inset-7 lg:-inset-10" aria-hidden="true">
+					<span class="bead" style="--a: 215deg">
+						<span class="grid size-11 place-items-center rounded-full fill-primary lg:size-14">
+							<Icon name="code" class="size-5 lg:size-6" strokeWidth={2.25} />
+						</span>
+					</span>
+					<span class="bead" style="--a: 20deg">
+						<span class="grid size-11 place-items-center rounded-full fill-secondary lg:size-14">
+							<Icon name="database" class="size-5 lg:size-6" strokeWidth={2} />
+						</span>
+					</span>
+					<span class="bead" style="--a: 300deg">
+						<span class="clay-sm block size-6 rounded-full lg:size-7"></span>
+					</span>
+				</div>
 
-			<!-- svelte-ignore a11y_no_static_element_interactions -->
-			<div class="relative [perspective:1200px]" onpointermove={onTilt} onpointerleave={resetTilt}>
-				<div
-					class="relative transition-transform duration-500 ease-out [transform-style:preserve-3d]"
-					style="transform: rotateX({tilt.x}deg) rotateY({tilt.y}deg)"
-				>
-					<!-- offset outline frame -->
-					<div
-						class="absolute inset-0 translate-x-4 translate-y-4 rounded-[2.25rem] border border-line-strong"
-						aria-hidden="true"
-					>
-						<span class="absolute -top-1 -left-1 size-2 rounded-full bg-accent"></span>
-						<span class="absolute -right-1 -bottom-1 size-2 rounded-full bg-accent-2"></span>
-					</div>
-
-					<!-- photo with animated gradient border -->
-					<div
-						class="relative overflow-hidden rounded-[2.25rem] p-[1.5px] shadow-2xl shadow-black/20"
-					>
-						<div
-							class="absolute top-1/2 left-1/2 size-[200%] -translate-x-1/2 -translate-y-1/2 animate-spin-slow bg-[conic-gradient(from_0deg,transparent_0deg,var(--accent)_70deg,var(--accent-2)_120deg,transparent_180deg)]"
-							aria-hidden="true"
-						></div>
-						<div class="group relative overflow-hidden rounded-[calc(2.25rem-1.5px)] bg-elevated">
-							<img
-								src={profile.photo}
-								alt={profile.name}
-								class="aspect-4/5 w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-								fetchpriority="high"
-							/>
-							<div
-								class="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent"
-								aria-hidden="true"
-							></div>
-
-							<!-- caption -->
-							<div
-								class="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-2xl border border-white/15 bg-black/30 px-4 py-3 text-white backdrop-blur-md"
-							>
-								<div class="min-w-0">
-									<p class="truncate text-sm font-semibold">{profile.name}</p>
-									<p class="truncate text-xs text-white/70">
-										Full-Stack Developer · {profile.location}
-									</p>
-								</div>
-								<span
-									class="grid size-9 shrink-0 place-items-center rounded-full bg-white text-black"
-									aria-hidden="true"
-								>
-									<Icon name="code" class="size-4" strokeWidth={2} />
-								</span>
-							</div>
-						</div>
-					</div>
+				<div class="absolute inset-0 overflow-hidden rounded-full">
+					<!-- Relief rings behind the head -->
+					<div class="relief absolute inset-[8%] rounded-full"></div>
+					<div class="relief absolute inset-[19%] rounded-full"></div>
+					<img
+						src={profile.photo}
+						alt={profile.fullName}
+						width="760"
+						height="760"
+						class="absolute bottom-0 left-1/2 w-[86%] max-w-none -translate-x-1/2"
+						fetchpriority="high"
+					/>
 				</div>
 			</div>
 		</div>
 	</div>
-
-	<!-- Tech marquee -->
-	<div class="container-wide mt-20 lg:mt-28" data-reveal style="--d: 900ms">
-		<p class="mb-6 text-center font-mono text-xs tracking-[0.2em] text-subtle uppercase">
-			Technologies I work with
-		</p>
-		<div
-			class="group relative flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]"
-		>
-			{#each [0, 1] as copy (copy)}
-				<ul
-					class="flex shrink-0 animate-marquee items-center gap-12 pr-12 group-hover:[animation-play-state:paused]"
-					aria-hidden={copy === 1}
-				>
-					{#each skills as skill (skill.name)}
-						<li class="flex items-center gap-2.5 text-sm whitespace-nowrap text-muted">
-							<img
-								src={skill.icon}
-								alt=""
-								class="size-6 object-contain opacity-80 {skill.invertDark ? 'dark:invert' : ''}"
-								loading="lazy"
-							/>
-							{skill.name}
-						</li>
-					{/each}
-				</ul>
-			{/each}
-		</div>
-	</div>
 </section>
+
+<style>
+	.orbit {
+		animation: spin 48s linear infinite;
+	}
+
+	.track {
+		border: 5px solid color-mix(in oklab, var(--well) 88%, rgb(var(--shade)));
+		box-shadow:
+			inset 1px 2px 3px rgb(var(--shade) / 0.22),
+			0 1px 1px rgb(255 255 255 / 0.12);
+	}
+
+	.relief {
+		box-shadow:
+			inset 5px 7px 14px rgb(var(--shade) / 0.16),
+			inset -5px -6px 12px rgb(255 255 255 / 0.5);
+	}
+
+	:global(.dark) .relief {
+		box-shadow:
+			inset 5px 7px 14px rgb(var(--shade) / 0.5),
+			inset -4px -5px 10px rgb(169 196 245 / 0.1);
+	}
+
+	/* Each bead sits on the track at angle --a; its child spins back to stay upright. */
+	.bead {
+		position: absolute;
+		inset: 0;
+		display: grid;
+		place-items: center end;
+		rotate: var(--a);
+	}
+
+	.bead > span {
+		--turn: calc(var(--a) * -1);
+		margin-right: 2.5px;
+		translate: 50%;
+		rotate: var(--turn);
+		animation: upright 48s linear infinite;
+	}
+
+	@keyframes spin {
+		to {
+			transform: rotate(360deg);
+		}
+	}
+
+	@keyframes upright {
+		to {
+			transform: rotate(-360deg);
+		}
+	}
+</style>

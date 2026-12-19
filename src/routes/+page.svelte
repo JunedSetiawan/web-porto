@@ -1,9 +1,9 @@
 <script lang="ts">
 	import Hero from '#lib/components/Hero.svelte';
 	import About from '#lib/components/About.svelte';
-	import Education from '#lib/components/Education.svelte';
-	import Skill from '#lib/components/Skill.svelte';
-	import Portfolio from '#lib/components/Portfolio.svelte';
+	import Experience from '#lib/components/Experience.svelte';
+	import Work from '#lib/components/Work.svelte';
+	import Skills from '#lib/components/Skills.svelte';
 	import Contact from '#lib/components/Contact.svelte';
 </script>
 
@@ -23,7 +23,7 @@
 
 <Hero />
 <About />
-<Education />
-<Skill />
-<Portfolio />
+<Experience />
+<Work />
+<Skills />
 <Contact />

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -9,7 +9,7 @@
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
-			href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap"
+			href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap"
 			rel="stylesheet"
 		/>
 		<script>
@@ -21,10 +21,8 @@
 				try {
 					stored = localStorage.getItem('theme');
 				} catch (e) {}
-				var dark = stored
-					? stored === 'dark'
-					: !window.matchMedia('(prefers-color-scheme: light)').matches;
-				root.classList.toggle('dark', dark);
+				// Light is the default; dark only when the visitor has chosen it.
+				root.classList.toggle('dark', stored === 'dark');
 			})();
 		</script>
 		%sveltekit.head%
