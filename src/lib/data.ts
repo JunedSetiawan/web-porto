@@ -160,7 +160,7 @@ export const skillRows: Skill[][] = [
 			icon: 'https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/prisma/prisma-original.svg',
 			onDark: 'dark:invert dark:hue-rotate-180'
 		},
-		{ name: 'Refine.dev', icon: 'https://avatars.githubusercontent.com/u/58008469?s=200&v=4' },
+		{ name: 'Refine.dev', icon: '/media/logos/refine.svg' },
 		{
 			name: 'Insomnia',
 			icon: 'https://raw.githubusercontent.com/gilbarbara/logos/refs/heads/main/logos/insomnia.svg'
