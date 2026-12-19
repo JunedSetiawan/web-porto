@@ -2,7 +2,6 @@
 	import './layout.css';
 	import { onMount } from 'svelte';
 	import Header from '#lib/components/Header.svelte';
-	import Footer from '#lib/components/Footer.svelte';
 	import favicon from '#lib/assets/favicon.svg';
 
 	let { children } = $props();
@@ -19,10 +18,6 @@
 			},
 			{ rootMargin: '0px 0px -8% 0px' }
 		);
-		// Elements marked [data-reveal-instant] show on load instead of waiting for scroll.
-		document
-			.querySelectorAll('[data-reveal-instant]')
-			.forEach((el) => el.classList.add('revealed'));
 		const scan = () =>
 			document.querySelectorAll('[data-reveal]:not(.revealed)').forEach((el) => io.observe(el));
 		scan();
@@ -40,10 +35,7 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-<div class="flex min-h-screen flex-col">
-	<Header />
-	<main class="grow">
-		{@render children()}
-	</main>
-	<Footer />
-</div>
+<Header />
+<main>
+	{@render children()}
+</main>

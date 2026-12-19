@@ -1,19 +1,18 @@
 import type { IconName } from './icons.ts';
 
 export const profile = {
-	name: 'Juned Setiawan',
 	fullName: 'Juned Setiawan Suyadi',
 	email: 'junedhayko502@gmail.com',
 	whatsapp: { display: '+62 823-6526-5904', url: 'https://wa.me/6282365265904' },
 	location: 'Ponorogo, Indonesia',
-	photo: '/profile.png'
+	photo: '/media/profile.webp'
 };
 
 export const navItems = [
 	{ id: 'about', label: 'About' },
-	{ id: 'education', label: 'Journey' },
-	{ id: 'skill', label: 'Skills' },
-	{ id: 'portfolio', label: 'Work' },
+	{ id: 'experience', label: 'Experience' },
+	{ id: 'work', label: 'Work' },
+	{ id: 'skills', label: 'Skills' },
 	{ id: 'contact', label: 'Contact' }
 ];
 
@@ -31,331 +30,155 @@ export const roles = [
 ];
 
 export const stats = [
-	{ value: 2, suffix: '+', label: 'Years of experience' },
-	{ value: 7, suffix: '+', label: 'Projects completed' },
-	{ value: 18, suffix: '', label: 'Technologies used' },
-	{ value: 2, suffix: '', label: 'Certifications' }
+	{ value: 2, suffix: '+', label: 'years of experience' },
+	{ value: 7, suffix: '+', label: 'projects completed' },
+	{ value: 18, suffix: '', label: 'technologies used' },
+	{ value: 2, suffix: '', label: 'certifications' }
 ];
 
-export const values: { title: string; text: string; icon: IconName }[] = [
-	{
-		title: 'Innovation',
-		text: 'Continuously learning and staying up-to-date with the latest technology.',
-		icon: 'lightbulb'
-	},
-	{
-		title: 'Collaboration',
-		text: 'Thriving in diverse teams and fostering innovation through shared knowledge.',
-		icon: 'users'
-	},
-	{
-		title: 'Excellence',
-		text: 'Committed to delivering high-quality solutions and efficient code.',
-		icon: 'zap'
-	}
+export const about = [
+	"I'm a full-stack developer based in Ponorogo, Indonesia, and a skilled Laravel developer with a background in web application development and a passion for creating efficient and innovative solutions. I'm experienced in database design and teamwork, and I'm continuously learning the latest technology. It all started with a fascination for computers, which led me to study Informatics Engineering at Politeknik Elektronika Negeri Surabaya, where I graduated with a GPA of 3.61.",
+	'Today I have over two years of professional and freelance experience, and I currently work at Iconix Software. There I led the Laravel 12 rebuild of a multi-branch beauty clinic management SaaS: migrating legacy data, building modules such as the front desk, integrating SatuSehat, Accurate, payment gateways, and WhatsApp, and automating deployments across multiple servers.'
 ];
 
-export type TimelineItem = {
-	title: string;
-	org: string;
+export type Job = {
 	period: string;
+	title: string;
+	role: string;
 	current?: boolean;
 	description: string;
-	bulletsTitle?: string;
 	bullets?: string[];
-	tags: string[];
 };
 
-export const education: TimelineItem[] = [
+export const experience: Job[] = [
 	{
-		title: 'Politeknik Elektronika Negeri Surabaya',
-		org: 'Associate Degree (D3) — Informatics Engineering · GPA 3.61 / 4.00',
-		period: 'Aug 2022 — Aug 2025',
-		description:
-			'Graduated with a GPA of 3.61. Completed a comprehensive program in software development, database management, web technologies, and system analysis, with a strong focus on the practical application of programming languages and modern development frameworks.',
-		tags: [
-			'Graduated',
-			'Software Engineering',
-			'Database Design',
-			'Web Development',
-			'System Analysis'
-		]
-	},
-	{
-		title: 'SMK Negeri 1 Jenangan Ponorogo',
-		org: 'Vocational High School — Software Engineering',
-		period: 'Jul 2019 — Jun 2022',
-		description:
-			'Specialized in software engineering with focus on programming fundamentals, software development lifecycle, and basic web technologies. Built strong foundation in problem-solving and logical thinking.',
-		tags: ['Programming Fundamentals', 'Software Development', 'Web Basics', 'Problem Solving']
-	}
-];
-
-export const experience: TimelineItem[] = [
-	{
+		period: 'Aug 2025 to present',
 		title: 'Iconix Software',
-		org: 'Full-Stack Developer — Laravel · Server & DevOps',
-		period: 'Aug 2025 — Present',
+		role: 'Full-stack developer, Laravel, server and DevOps',
 		current: true,
 		description:
-			'Main developer behind the Laravel 12 rebuild of a multi-branch beauty clinic management SaaS used by many clinics across several production servers. I led the migration from the legacy system to a clean new database, built most of the modules end-to-end — front desk, treatments, cashier, pharmacy, warehouse, finance, and reporting — and own the infrastructure that runs it, from server provisioning to automated deployments.',
-		bulletsTitle: 'Key contributions',
+			'Main developer behind a clinic SaaS used by many clinics across several production servers, from database to deployment.',
 		bullets: [
-			'Redesigned the database schema and built Artisan tooling to migrate years of legacy clinic & finance data into Laravel 12',
-			'Built core clinic modules end-to-end: patient registration, queue & appointments, medical records, treatments, prescriptions, and a cashier/POS with promos, member deposits, reward points, and staff fees',
-			'Developed pharmacy & warehouse inventory (stock transfers, purchase orders, stock opname) and a double-entry finance module with dozens of Excel/PDF reports',
-			'Integrated SatuSehat (ICD-9/10), Accurate Online, Xendit & Midtrans payment gateways, a WhatsApp gateway, and S3/SFTP storage',
-			'Added real-time notifications with Laravel Reverb, queues & scheduled jobs, activity logs, role & permissions, and patient data encryption, and improved performance and test coverage with PHPUnit',
-			'Automated CI/CD with GitHub Actions to multiple servers, plus Bash scripts for provisioning, per-clinic setup, backups, license expiry, and server hardening'
-		],
-		tags: [
-			'Laravel 12',
-			'PHP',
-			'MySQL',
-			'jQuery',
-			'Laravel Reverb',
-			'REST API',
-			'Payment Gateway',
-			'GitHub Actions',
-			'Bash',
-			'Linux Server',
-			'Supervisor',
-			'S3 Storage',
-			'PHPUnit'
+			'Redesigned the schema and migrated years of legacy clinic and finance data into Laravel 12',
+			'Built registration, queues, medical records, prescriptions, and a cashier with promos and deposits',
+			'Developed pharmacy and warehouse stock plus a double-entry finance module with Excel and PDF reports',
+			'Integrated SatuSehat, Accurate Online, Xendit, Midtrans, WhatsApp, and S3 storage',
+			'Added real-time notifications with Reverb, queues, role permissions, and patient data encryption',
+			'Automated CI/CD with GitHub Actions, plus Bash scripts for provisioning, backups, and hardening'
 		]
 	},
 	{
+		period: 'May 2024 to Jul 2025',
 		title: 'Freelance Web Developer',
-		org: 'Laravel Web Developer',
-		period: 'May 2024 — Jul 2025',
+		role: 'Laravel web developer',
 		description:
-			'Create a Company Profile website with CMS using Laravel framework. Developing modern, responsive web applications with focus on performance, user experience, and maintainable code architecture with my friend.',
-		bulletsTitle: 'Key responsibilities',
-		bullets: [
-			'Full-stack web development using Laravel framework',
-			'Content Management System (CMS) development',
-			'Database design and optimization',
-			'Responsive design implementation'
-		],
-		tags: ['Laravel', 'PHP', 'PostgreSQL', 'HTML/CSS', 'JavaScript', 'Tailwind CSS', 'Node.js']
+			'Built responsive company profile sites with a custom CMS, from database design to front end, together with a friend.'
 	},
 	{
-		title: 'PKL / Vocational School Internship',
-		org: 'Web PHP Developer — Dinas Penanaman Modal dan Pelayanan Terpadu Satu Pintu',
-		period: 'Jan 2021 — Jun 2021',
+		period: 'Jan to Jun 2021',
+		title: 'Internship, DPMPTSP',
+		role: 'PHP web developer',
 		description:
-			'Create a survey information system web application, as a replacement for surveys carried out on Google Forms by registrants at the Office. Gained hands-on experience in government sector web development and user requirement analysis.',
-		bulletsTitle: 'Key achievements',
-		bullets: [
-			'Developed complete survey information system from scratch',
-			'Replaced manual Google Forms process with automated web system',
-			'Collaborated with government office staff for requirements gathering',
-			'Improved office efficiency through digital transformation'
-		],
-		tags: ['PHP', 'Web Development', 'Survey System', 'Database Design', 'Government Sector']
+			"Replaced the office's Google Forms process with a complete survey information system."
 	}
 ];
 
-export const achievements: TimelineItem[] = [
+const certificateFolder =
+	'https://drive.google.com/drive/folders/1ReMLP1LAa3V2hc1PEaTqRGm6YdPkFvrv';
+
+export const credentials: { period: string; title: string; detail: string; href?: string }[] = [
 	{
-		title: 'KKSI Smart School 2021',
-		org: 'Data Science Competition',
+		period: '2022 to 2025',
+		title: 'Politeknik Elektronika Negeri Surabaya',
+		detail: 'D3 Informatics Engineering, GPA 3.61 / 4.00'
+	},
+	{
+		period: '2019 to 2022',
+		title: 'SMK Negeri 1 Jenangan Ponorogo',
+		detail: 'Vocational high school, software engineering'
+	},
+	{
+		period: '2022',
+		title: 'Competency Test Certificate',
+		detail: 'Rated "Very Competent" in software engineering',
+		href: certificateFolder
+	},
+	{
 		period: '2021',
-		description:
-			'Participated in the 2021 KKSI (Kamp Kreatif SMK Indonesia) Smart School competition in the Data Science field, demonstrating analytical skills and data processing capabilities.',
-		tags: ['Data Science', 'Analytics', 'Problem Solving', 'Competition']
+		title: 'KKSI Smart School',
+		detail: 'Data science competition, with certificate',
+		href: certificateFolder
 	}
 ];
-
-export const achievementHighlights: { title: string; text: string; icon: IconName }[] = [
-	{
-		title: 'Innovation',
-		text: 'Demonstrated innovative thinking in data science competitions and academic projects.',
-		icon: 'lightbulb'
-	},
-	{
-		title: 'Leadership',
-		text: 'Active participation in team-based competitions and collaborative projects.',
-		icon: 'users'
-	},
-	{
-		title: 'Performance',
-		text: 'Consistently achieving high standards in academic and professional pursuits.',
-		icon: 'zap'
-	}
-];
-
-export const certificates = [
-	{
-		title: 'Competency Test Certificate 2022',
-		text: 'Achieved "Very Competent" certification demonstrating excellence in software engineering competencies and practical skills.',
-		href: 'https://drive.google.com/drive/folders/1ReMLP1LAa3V2hc1PEaTqRGm6YdPkFvrv'
-	},
-	{
-		title: 'KKSI Certificate 2021',
-		text: 'Certificate from Kamp Kreatif SMK Indonesia (KKSI) 2021 with a "good reputation" achievement.',
-		href: 'https://drive.google.com/drive/folders/1ReMLP1LAa3V2hc1PEaTqRGm6YdPkFvrv'
-	}
-];
-
-export type SkillCategory = 'Frontend' | 'Backend' | 'Framework' | 'Database' | 'Tools';
-export type SkillLevel = 'Basic' | 'Intermediate' | 'Advanced' | 'Expert';
 
 export type Skill = {
 	name: string;
 	icon: string;
-	category: SkillCategory;
-	level: SkillLevel;
-	/** Monochrome logos that are dark and need inverting on a dark background. */
+	/** Near-black logos that need inverting on a dark background. */
 	invertDark?: boolean;
 };
 
-export const skillCategories: ('All' | SkillCategory)[] = [
-	'All',
-	'Frontend',
-	'Backend',
-	'Framework',
-	'Database',
-	'Tools'
-];
-
 const devicon = (path: string) => `https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${path}`;
 
-export const skills: Skill[] = [
-	{
-		name: 'HTML5',
-		icon: devicon('html5/html5-original.svg'),
-		category: 'Frontend',
-		level: 'Expert'
-	},
-	{ name: 'CSS3', icon: devicon('css3/css3-original.svg'), category: 'Frontend', level: 'Expert' },
-	{
-		name: 'JavaScript',
-		icon: devicon('javascript/javascript-original.svg'),
-		category: 'Frontend',
-		level: 'Intermediate'
-	},
-	{
-		name: 'jQuery',
-		icon: devicon('jquery/jquery-original.svg'),
-		category: 'Frontend',
-		level: 'Intermediate'
-	},
-	{
-		name: 'Bootstrap',
-		icon: devicon('bootstrap/bootstrap-original.svg'),
-		category: 'Framework',
-		level: 'Advanced'
-	},
-	{
-		name: 'Tailwind CSS',
-		icon: 'https://www.vectorlogo.zone/logos/tailwindcss/tailwindcss-icon.svg',
-		category: 'Framework',
-		level: 'Advanced'
-	},
-	{
-		name: 'Laravel',
-		icon: 'https://www.vectorlogo.zone/logos/laravel/laravel-icon.svg',
-		category: 'Backend',
-		level: 'Advanced'
-	},
-	{
-		name: 'Node.js',
-		icon: devicon('nodejs/nodejs-original.svg'),
-		category: 'Backend',
-		level: 'Intermediate'
-	},
-	{
-		name: 'Express.js',
-		icon: devicon('express/express-original.svg'),
-		category: 'Backend',
-		level: 'Basic',
-		invertDark: true
-	},
-	{
-		name: 'AdonisJS',
-		icon: 'https://www.vectorlogo.zone/logos/adonisjs/adonisjs-icon.svg',
-		category: 'Backend',
-		level: 'Intermediate'
-	},
-	{
-		name: 'Next.js',
-		icon: devicon('nextjs/nextjs-original.svg'),
-		category: 'Frontend',
-		level: 'Intermediate',
-		invertDark: true
-	},
-	{
-		name: 'Refine.dev',
-		icon: 'https://avatars.githubusercontent.com/u/58008469?s=200&v=4',
-		category: 'Tools',
-		level: 'Intermediate'
-	},
-	{
-		name: 'MySQL',
-		icon: devicon('mysql/mysql-original.svg'),
-		category: 'Database',
-		level: 'Advanced'
-	},
-	{
-		name: 'PostgreSQL',
-		icon: devicon('postgresql/postgresql-original.svg'),
-		category: 'Database',
-		level: 'Intermediate'
-	},
-	{
-		name: 'Prisma',
-		icon: 'https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/prisma/prisma-original.svg',
-		category: 'Database',
-		level: 'Basic',
-		invertDark: true
-	},
-	{ name: 'Git', icon: devicon('git/git-original.svg'), category: 'Tools', level: 'Advanced' },
-	{
-		name: 'Postman',
-		icon: 'https://www.vectorlogo.zone/logos/getpostman/getpostman-icon.svg',
-		category: 'Tools',
-		level: 'Advanced'
-	},
-	{
-		name: 'Insomnia',
-		icon: 'https://raw.githubusercontent.com/gilbarbara/logos/refs/heads/main/logos/insomnia.svg',
-		category: 'Tools',
-		level: 'Intermediate'
-	}
+/** Two marquee rows, sliding in opposite directions. */
+export const skillRows: Skill[][] = [
+	[
+		{ name: 'Laravel', icon: 'https://www.vectorlogo.zone/logos/laravel/laravel-icon.svg' },
+		{
+			name: 'Tailwind CSS',
+			icon: 'https://www.vectorlogo.zone/logos/tailwindcss/tailwindcss-icon.svg'
+		},
+		{ name: 'MySQL', icon: devicon('mysql/mysql-original.svg') },
+		{ name: 'JavaScript', icon: devicon('javascript/javascript-original.svg') },
+		{ name: 'Git', icon: devicon('git/git-original.svg') },
+		{ name: 'Node.js', icon: devicon('nodejs/nodejs-original.svg') },
+		{ name: 'PostgreSQL', icon: devicon('postgresql/postgresql-original.svg') },
+		{ name: 'Bootstrap', icon: devicon('bootstrap/bootstrap-original.svg') },
+		{ name: 'Postman', icon: 'https://www.vectorlogo.zone/logos/getpostman/getpostman-icon.svg' }
+	],
+	[
+		{ name: 'HTML5', icon: devicon('html5/html5-original.svg') },
+		{ name: 'CSS3', icon: devicon('css3/css3-original.svg') },
+		{ name: 'jQuery', icon: devicon('jquery/jquery-original.svg') },
+		{ name: 'Next.js', icon: devicon('nextjs/nextjs-original.svg'), invertDark: true },
+		{
+			name: 'AdonisJS',
+			icon: 'https://www.vectorlogo.zone/logos/adonisjs/adonisjs-icon.svg',
+			invertDark: true
+		},
+		{ name: 'Express.js', icon: devicon('express/express-original.svg'), invertDark: true },
+		{
+			name: 'Prisma',
+			icon: 'https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/prisma/prisma-original.svg',
+			invertDark: true
+		},
+		{ name: 'Refine.dev', icon: 'https://avatars.githubusercontent.com/u/58008469?s=200&v=4' },
+		{
+			name: 'Insomnia',
+			icon: 'https://raw.githubusercontent.com/gilbarbara/logos/refs/heads/main/logos/insomnia.svg'
+		}
+	]
 ];
 
-export const expertise: { title: string; icon: IconName; items: string[] }[] = [
+export const expertise = [
 	{
 		title: 'Development',
-		icon: 'code',
-		items: [
-			'Full Stack Development',
-			'Database Design & Optimization',
-			'Version Control (Git)',
-			'Responsive Web Design'
-		]
+		text: 'Full stack development, database design and optimization, Git, responsive web design'
 	},
 	{
-		title: 'Tools & Workflow',
-		icon: 'wrench',
-		items: ['VS Code & PhpStorm', 'Postman API Testing', 'DataGrip', 'Figma & Whimsical']
+		title: 'Tools and workflow',
+		text: 'VS Code and PhpStorm, Postman API testing, DataGrip, Figma and Whimsical'
 	},
 	{
 		title: 'Methodologies',
-		icon: 'compass',
-		items: [
-			'Agile Development',
-			'Test-Driven Development',
-			'Clean Code Principles',
-			'MVC Architecture'
-		]
+		text: 'Agile, test-driven development, clean code principles, MVC architecture'
 	}
 ];
 
 export type Project = {
 	title: string;
-	subtitle: string;
+	/** Short line for the slider; `description` is the full text in the modal. */
+	summary: string;
 	image: string;
 	category: string;
 	tech: string[];
@@ -368,13 +191,14 @@ export type Project = {
 export const projects: Project[] = [
 	{
 		title: 'Zera Dashboard Laravel',
-		subtitle: 'Starter Template Dashboard Laravel',
+		summary:
+			'An open source starter dashboard for Laravel, with ready-made components, several helpers, and documentation.',
 		image: '/media/pr-image/zeralight.png',
 		category: 'Web Application',
 		tech: ['Laravel', 'Splade', 'DaisyUI', 'MySQL'],
 		status: 'Completed',
 		description:
-			'The Open Source Starter Template Dashboard for Laravel uses the splade package and the Daisy UI Component. This template has several components and an attractive dashboard design with several helpers to make it easier to develop applications and documentation to make it easier to use with the help of my colleagues.',
+			'An open source starter template dashboard for Laravel, built on the Splade package and Daisy UI components. It comes with several components, an attractive dashboard design, helpers that speed up development, and documentation, made with the help of my colleagues.',
 		screenshots: [
 			{ image: '/media/pr-image/zeralogin.png', title: 'Login Page' },
 			{ image: '/media/pr-image/zeralight.png', title: 'Light Mode' },
@@ -386,7 +210,8 @@ export const projects: Project[] = [
 	},
 	{
 		title: 'Survey Information System',
-		subtitle: 'Survey Management System Web',
+		summary:
+			'Survey management for a government investment office, with date and answer filters and exportable daily or weekly reports.',
 		image: '/media/pr-image/dashsurvei.png',
 		category: 'Information System',
 		tech: ['PHP', 'MySQL', 'Bootstrap', 'Chart.js'],
@@ -405,7 +230,8 @@ export const projects: Project[] = [
 	},
 	{
 		title: 'Blog Post Web Splade',
-		subtitle: 'News & Blog Platform',
+		summary:
+			'A single-page news and blog platform with search, categories, likes, comments, post reports, and role-based access.',
 		image: '/media/blog-splade/homepage.png',
 		category: 'Content Management',
 		tech: ['Laravel', 'Splade', 'MySQL', 'Tailwind CSS'],
@@ -429,7 +255,7 @@ export const projects: Project[] = [
 	},
 	{
 		title: 'System Inventory Web',
-		subtitle: 'System Inventory App',
+		summary: 'Inventory, purchasing, and sales management with role-based access.',
 		image: '/media/pr-image/zeralogin.png',
 		category: 'Business Application',
 		tech: ['Laravel', 'MySQL', 'Bootstrap', 'Chart.js'],
@@ -439,8 +265,9 @@ export const projects: Project[] = [
 		links: { github: 'https://github.com/JunedSetiawan/inventori-app' }
 	},
 	{
-		title: 'Abacanto Holding Company Profile',
-		subtitle: 'Corporate Website with CMS',
+		title: 'Abacanto Holding',
+		summary:
+			'Company profile with a custom CMS. I built every front-end page and the CMS form controls.',
 		image: '/media/freelance/abacanto.png',
 		category: 'Corporate Website',
 		tech: ['Laravel', 'MySQL', 'Tailwind CSS', 'CMS'],
@@ -450,8 +277,8 @@ export const projects: Project[] = [
 		links: { demo: 'https://abacantoholding.com/' }
 	},
 	{
-		title: 'Gallimard Advisory Company Profile',
-		subtitle: 'Professional Services Website',
+		title: 'Gallimard Advisory',
+		summary: 'Company profile with an integrated CMS. I handled the complete responsive front end.',
 		image: '/media/freelance/gallimard.png',
 		category: 'Corporate Website',
 		tech: ['Laravel', 'MySQL', 'Tailwind CSS', 'CMS'],
@@ -461,8 +288,9 @@ export const projects: Project[] = [
 		links: { demo: 'https://gallimardadvisory.com/' }
 	},
 	{
-		title: 'Counseling Guidance Recording Information System',
-		subtitle: 'Student Counseling Management System',
+		title: 'Counseling Records',
+		summary:
+			'Records violations, awards, counseling, and home visits, with recaps and filters, installable as a PWA.',
 		image: '/media/freelance/counseling.png',
 		category: 'Information System',
 		tech: ['Next.js', 'Refine.dev', 'AdonisJS', 'RBAC', 'PWA', 'PostgreSQL'],
