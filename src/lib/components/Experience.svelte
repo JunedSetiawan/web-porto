@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Icon from './Icon.svelte';
-	import { credentials, experience } from '#lib/data.ts';
+	import { certificates, education, experience } from '#lib/data.ts';
 </script>
 
 <section id="experience" class="section">
@@ -48,31 +48,74 @@
 			{/each}
 		</ol>
 
-		<h3 class="subheading mt-18 md:mt-24" data-reveal>
-			Education and <span class="text-secondary">certificates</span>
-		</h3>
-		<ul class="mt-6 space-y-6 md:space-y-5">
-			{#each credentials as item (item.title)}
-				<li class="grid gap-x-8 md:grid-cols-[260px_1fr_auto] md:items-baseline" data-reveal>
-					<span class="text-[15px] font-medium text-muted">{item.period}</span>
-					<span class="text-base font-bold">
-						{#if item.href}
+		<div class="mt-18 grid gap-14 md:mt-24 lg:grid-cols-2 lg:gap-18">
+			<div data-reveal>
+				<h3 class="subheading">Education</h3>
+				<!-- Same clay tube as the timeline above, with a medallion per school -->
+				<ol class="relative mt-8 space-y-10">
+					{#each education as school, i (school.title)}
+						<li class="relative flex gap-5 md:gap-6">
+							{#if i < education.length - 1}
+								<span
+									class="well absolute top-14 -bottom-12 left-7 w-2 rounded-full"
+									aria-hidden="true"
+								></span>
+							{/if}
+							<span
+								class="relative grid size-16 shrink-0 place-items-center rounded-full {i === 0
+									? 'fill-primary'
+									: 'fill-secondary'}"
+							>
+								<Icon name="graduation" class="size-7" />
+							</span>
+							<div>
+								<p class="text-[15px] font-medium text-muted">{school.period}</p>
+								<h4 class="text-lg leading-snug font-bold md:text-xl">{school.title}</h4>
+								<p class="mt-1 text-base text-muted">
+									{school.detail}{#if school.note}, <strong
+											class="font-bold whitespace-nowrap text-primary">{school.note}</strong
+										>{/if}
+								</p>
+							</div>
+						</li>
+					{/each}
+				</ol>
+			</div>
+
+			<div data-reveal style="--d: 100ms">
+				<h3 class="subheading text-secondary">Certificates</h3>
+				<ul class="mt-8 space-y-5">
+					{#each certificates as item (item.title)}
+						<li>
 							<a
 								href={item.href}
 								target="_blank"
 								rel="noopener noreferrer"
-								class="inline-flex items-center gap-1.5 transition-colors hover:text-secondary"
+								class="clay press group flex items-center gap-4 rounded-[32px] p-4 pr-5 md:gap-5"
 							>
-								{item.title}
-								<Icon name="arrow-up-right" class="size-4 text-secondary" strokeWidth={2.25} />
+								<span
+									class="well grid size-14 shrink-0 place-items-center rounded-full text-secondary"
+								>
+									<Icon name="award" class="size-6" />
+								</span>
+								<span class="min-w-0 grow">
+									<span class="block text-[15px] leading-normal font-medium text-muted"
+										>{item.year}</span
+									>
+									<span class="block text-base leading-snug font-bold md:text-lg">{item.title}</span
+									>
+									<span class="block text-[15px] leading-normal text-muted">{item.detail}</span>
+								</span>
+								<Icon
+									name="arrow-up-right"
+									class="size-5 shrink-0 text-secondary transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+									strokeWidth={2.25}
+								/>
 							</a>
-						{:else}
-							{item.title}
-						{/if}
-					</span>
-					<span class="text-[15px] font-medium text-muted">{item.detail}</span>
-				</li>
-			{/each}
-		</ul>
+						</li>
+					{/each}
+				</ul>
+			</div>
+		</div>
 	</div>
 </section>

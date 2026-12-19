@@ -8,26 +8,30 @@
 	];
 </script>
 
-<section id="contact" class="section px-3 pb-3 md:px-6 md:pb-6">
+<section id="contact" class="section px-3 pb-3 md:px-6 md:pb-8">
 	<div
-		class="mx-auto max-w-[1392px] rounded-[40px] bg-(--panel) px-6 pt-16 pb-10 text-center text-white md:rounded-[64px] md:px-16 md:pt-28 md:pb-12"
+		class="mx-auto max-w-[1120px] rounded-[36px] bg-(--panel) px-6 py-10 text-white md:rounded-[48px] md:px-14 md:pt-14 md:pb-9"
 		style="box-shadow: var(--shadow-panel)"
 	>
-		<h2
-			class="text-[40px] leading-[1.08] font-extrabold tracking-[-0.035em] text-balance md:text-[clamp(56px,6.4vw,92px)] md:leading-[1.04]"
+		<div
+			class="flex flex-col items-start gap-7 md:flex-row md:items-center md:justify-between md:gap-12"
 			data-reveal
 		>
-			Let's build something <span class="md:block">great together</span>
-		</h2>
-		<p class="mx-auto mt-6 max-w-xl text-lg text-pretty md:text-[21px]" data-reveal>
-			I'm always excited to discuss new projects and opportunities.
-		</p>
-		<div class="mt-8" data-reveal>
-			<a href="mailto:{profile.email}" class="btn press fill-primary">Send an email</a>
+			<div>
+				<h2
+					class="text-[32px] leading-[1.15] font-extrabold tracking-[-0.03em] text-balance md:text-[44px]"
+				>
+					Let's build something great together
+				</h2>
+				<p class="mt-3 text-pretty md:text-lg">
+					I'm always excited to discuss new projects and opportunities.
+				</p>
+			</div>
+			<a href="mailto:{profile.email}" class="btn press shrink-0 fill-primary">Send an email</a>
 		</div>
 
 		<footer
-			class="mx-auto mt-16 flex max-w-[1120px] flex-col items-center gap-4 text-[15px] font-medium md:mt-24 md:flex-row md:flex-wrap md:justify-between"
+			class="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 text-[15px] font-medium md:mt-12 md:gap-x-8"
 		>
 			{#each links as link (link.label)}
 				<a
@@ -37,7 +41,10 @@
 					class="link py-1">{link.label}</a
 				>
 			{/each}
-			<p>© {new Date().getFullYear()} {profile.fullName}</p>
+			<p class="mt-3 w-full lg:mt-0 lg:ml-auto lg:w-auto">
+				© {new Date().getFullYear()}
+				{profile.fullName}
+			</p>
 		</footer>
 	</div>
 </section>

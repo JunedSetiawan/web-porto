@@ -72,7 +72,7 @@
 			class="clay flex h-16 items-center justify-between gap-4 rounded-full pr-2 pl-6 md:h-20 md:pr-3 md:pl-7"
 		>
 			<a href="#hero" aria-label="Back to top">
-				<img src="/logo.png" alt="" class="h-8 w-auto" />
+				<img src="/logo.png" alt="" class="h-8 w-auto max-w-none" />
 			</a>
 
 			<nav class="hidden md:block" aria-label="Primary">
@@ -115,7 +115,7 @@
 					{/key}
 				</button>
 
-				<a href="#contact" class="btn press hidden fill-primary md:inline-flex">Let's talk</a>
+				<a href="#contact" class="btn press hidden fill-primary lg:inline-flex">Let's talk</a>
 
 				<button
 					type="button"

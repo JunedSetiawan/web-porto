@@ -86,27 +86,31 @@ export const experience: Job[] = [
 const certificateFolder =
 	'https://drive.google.com/drive/folders/1ReMLP1LAa3V2hc1PEaTqRGm6YdPkFvrv';
 
-export const credentials: { period: string; title: string; detail: string; href?: string }[] = [
+export const education = [
 	{
 		period: '2022 to 2025',
 		title: 'Politeknik Elektronika Negeri Surabaya',
-		detail: 'D3 Informatics Engineering, GPA 3.61 / 4.00'
+		detail: 'D3 Informatics Engineering',
+		note: 'GPA 3.61 / 4.00'
 	},
 	{
 		period: '2019 to 2022',
 		title: 'SMK Negeri 1 Jenangan Ponorogo',
 		detail: 'Vocational high school, software engineering'
-	},
+	}
+];
+
+export const certificates = [
 	{
-		period: '2022',
+		year: '2022',
 		title: 'Competency Test Certificate',
 		detail: 'Rated "Very Competent" in software engineering',
 		href: certificateFolder
 	},
 	{
-		period: '2021',
+		year: '2021',
 		title: 'KKSI Smart School',
-		detail: 'Data science competition, with certificate',
+		detail: 'Data science competition',
 		href: certificateFolder
 	}
 ];
