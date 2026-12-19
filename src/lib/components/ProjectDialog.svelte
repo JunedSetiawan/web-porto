@@ -14,9 +14,9 @@
 
 	export function open(next: Project) {
 		project = next;
-		// Start on the screenshot the visitor just clicked.
-		shot = Math.max(0, next.screenshots?.findIndex((s) => s.image === next.image) ?? 0);
+		shot = 0;
 		dialog?.showModal();
+		thumbs?.scrollTo({ left: 0 });
 	}
 
 	function show(i: number) {
@@ -28,6 +28,11 @@
 				behavior: 'smooth'
 			});
 		}
+	}
+
+	// A fast second click counts as a double-click, which makes browsers select the nearby text.
+	function keepSelection(e: MouseEvent) {
+		if (e.detail > 1) e.preventDefault();
 	}
 
 	function onkeydown(e: KeyboardEvent) {
@@ -61,7 +66,11 @@
 				<h3 id="project-title" class="subheading mt-1.5">{project.title}</h3>
 			</div>
 
-			<div class="min-w-0 lg:col-start-1 lg:row-span-2 lg:row-start-1">
+			<!-- svelte-ignore a11y_no_static_element_interactions -->
+			<div
+				onmousedown={keepSelection}
+				class="min-w-0 select-none lg:col-start-1 lg:row-span-2 lg:row-start-1"
+			>
 				<div
 					class="well relative aspect-16/10 overflow-hidden rounded-[22px] md:aspect-video md:rounded-[30px]"
 				>

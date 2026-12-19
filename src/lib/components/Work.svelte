@@ -93,7 +93,11 @@
 	</ul>
 
 	<div class="container-x">
-		<div class="slide-width flex items-center justify-between gap-8">
+		<!-- svelte-ignore a11y_no_static_element_interactions -->
+		<div
+			onmousedown={(e) => e.detail > 1 && e.preventDefault()}
+			class="slide-width flex items-center justify-between gap-8 select-none"
+		>
 			<div class="relative h-2 w-full max-w-[560px]" aria-hidden="true">
 				<div class="well absolute inset-0 rounded-full"></div>
 				<div class="absolute inset-y-0 right-18 left-0">
