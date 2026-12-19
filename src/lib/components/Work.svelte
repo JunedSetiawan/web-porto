@@ -48,20 +48,21 @@
 	</div>
 
 	<ul
-		class="slider mt-4 flex overflow-x-auto py-8"
+		class="slider mt-4 flex overflow-x-auto py-8 lg:mt-0 lg:pt-6"
 		bind:this={scroller}
 		onscroll={sync}
 		data-reveal
 	>
 		{#each projects as project, i (project.title)}
 			<li
-				class="slide shrink-0 snap-start transition-opacity duration-500 {i === current
+				class="slide shrink-0 snap-start transition-opacity duration-500 lg:grid lg:grid-cols-[540px_1fr] lg:items-center lg:gap-12 {i ===
+				current
 					? ''
 					: 'opacity-45'}"
 			>
 				<button
 					type="button"
-					class="clay block w-full rounded-[28px] p-2.5 md:rounded-[40px] md:p-4"
+					class="clay block w-full rounded-[28px] p-2.5 md:rounded-[36px] md:p-3"
 					onclick={() => (i === current ? dialog?.open(project) : goTo(i))}
 					aria-label={i === current ? `View ${project.title}` : `Go to ${project.title}`}
 					tabindex={i === current ? 0 : -1}
@@ -69,12 +70,12 @@
 					<img
 						src={project.image}
 						alt=""
-						class="aspect-16/10 w-full rounded-[20px] bg-well object-cover object-left-top md:aspect-2/1 md:rounded-[26px]"
+						class="aspect-16/10 w-full rounded-[20px] bg-well object-cover object-left-top md:aspect-video md:rounded-[26px]"
 						loading="lazy"
 						draggable="false"
 					/>
 				</button>
-				<div class="mt-7 gap-12 md:flex md:items-center md:justify-between">
+				<div class="mt-7 gap-12 md:flex md:items-center md:justify-between lg:mt-0 lg:block">
 					<div>
 						<h3 class="subheading">{project.title}</h3>
 						<p class="mt-2.5 max-w-[60ch] text-pretty text-muted">{project.summary}</p>
@@ -82,7 +83,7 @@
 					</div>
 					<button
 						type="button"
-						class="btn press mt-5 shrink-0 fill-primary md:mt-0"
+						class="btn press mt-5 shrink-0 fill-primary md:mt-0 lg:mt-6"
 						onclick={() => dialog?.open(project)}
 						onfocus={() => goTo(i)}
 						aria-label="View project: {project.title}">View project</button
@@ -137,7 +138,7 @@
 		/* cqw instead of %, so padding and children resolve against the same width. */
 		container-type: inline-size;
 		--edge: max(24px, calc((100cqw - 1120px) / 2));
-		--slide: min(100cqw - 72px, 890px);
+		--slide: min(100cqw - 72px, 920px);
 	}
 
 	.slider {
@@ -164,7 +165,7 @@
 	}
 
 	.slide-width {
-		max-width: 890px;
+		max-width: 920px;
 	}
 
 	@media (width >= 48rem) {
