@@ -122,52 +122,50 @@ export type Skill = {
 	onDark?: 'dark:invert dark:hue-rotate-180' | 'dark:brightness-160';
 };
 
-const devicon = (path: string) => `https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${path}`;
-
 /** Two marquee rows, sliding in opposite directions. */
 export const skillRows: Skill[][] = [
 	[
-		{ name: 'Laravel', icon: 'https://www.vectorlogo.zone/logos/laravel/laravel-icon.svg' },
+		{ name: 'Laravel', icon: '/media/logos/laravel.svg' },
 		{
 			name: 'Tailwind CSS',
-			icon: 'https://www.vectorlogo.zone/logos/tailwindcss/tailwindcss-icon.svg'
+			icon: '/media/logos/tailwind-css.svg'
 		},
-		{ name: 'MySQL', icon: devicon('mysql/mysql-original.svg'), onDark: 'dark:brightness-160' },
-		{ name: 'JavaScript', icon: devicon('javascript/javascript-original.svg') },
-		{ name: 'Git', icon: devicon('git/git-original.svg') },
-		{ name: 'Node.js', icon: devicon('nodejs/nodejs-original.svg') },
-		{ name: 'PostgreSQL', icon: devicon('postgresql/postgresql-original.svg') },
-		{ name: 'Bootstrap', icon: devicon('bootstrap/bootstrap-original.svg') },
-		{ name: 'Postman', icon: 'https://www.vectorlogo.zone/logos/getpostman/getpostman-icon.svg' }
+		{ name: 'MySQL', icon: '/media/logos/mysql.svg', onDark: 'dark:brightness-160' },
+		{ name: 'JavaScript', icon: '/media/logos/javascript.svg' },
+		{ name: 'Git', icon: '/media/logos/git.svg' },
+		{ name: 'Node.js', icon: '/media/logos/node-js.svg' },
+		{ name: 'PostgreSQL', icon: '/media/logos/postgresql.svg' },
+		{ name: 'Bootstrap', icon: '/media/logos/bootstrap.svg' },
+		{ name: 'Postman', icon: '/media/logos/postman.svg' }
 	],
 	[
-		{ name: 'HTML5', icon: devicon('html5/html5-original.svg') },
-		{ name: 'CSS3', icon: devicon('css3/css3-original.svg') },
-		{ name: 'jQuery', icon: devicon('jquery/jquery-original.svg'), onDark: 'dark:brightness-160' },
+		{ name: 'HTML5', icon: '/media/logos/html5.svg' },
+		{ name: 'CSS3', icon: '/media/logos/css3.svg' },
+		{ name: 'jQuery', icon: '/media/logos/jquery.svg', onDark: 'dark:brightness-160' },
 		{
 			name: 'Next.js',
-			icon: devicon('nextjs/nextjs-original.svg'),
+			icon: '/media/logos/next-js.svg',
 			onDark: 'dark:invert dark:hue-rotate-180'
 		},
 		{
 			name: 'AdonisJS',
-			icon: 'https://www.vectorlogo.zone/logos/adonisjs/adonisjs-icon.svg',
+			icon: '/media/logos/adonisjs.svg',
 			onDark: 'dark:invert dark:hue-rotate-180'
 		},
 		{
 			name: 'Express.js',
-			icon: devicon('express/express-original.svg'),
+			icon: '/media/logos/express-js.svg',
 			onDark: 'dark:invert dark:hue-rotate-180'
 		},
 		{
 			name: 'Prisma',
-			icon: 'https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/prisma/prisma-original.svg',
+			icon: '/media/logos/prisma.svg',
 			onDark: 'dark:invert dark:hue-rotate-180'
 		},
 		{ name: 'Refine.dev', icon: '/media/logos/refine.svg' },
 		{
 			name: 'Insomnia',
-			icon: 'https://raw.githubusercontent.com/gilbarbara/logos/refs/heads/main/logos/insomnia.svg'
+			icon: '/media/logos/insomnia.svg'
 		}
 	]
 ];
