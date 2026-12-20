@@ -1,37 +1,27 @@
 <script lang="ts">
 	import { tick } from 'svelte';
-	import { MediaQuery } from 'svelte/reactivity';
 	import { prefersReducedMotion } from 'svelte/motion';
 	import Icon from './Icon.svelte';
 	import { profile, socials } from '#lib/data.ts';
 	import { whatsappQr } from '#lib/qr.ts';
 
-	// An ID badge on an elastic strap. The clip is a point mass hanging from an anchor hidden
-	// behind the nav, and the card is a pendulum hinged on that clip. Distances are in px, y points
-	// down, and positions are relative to the clip at rest.
-	const STRAP = 132;
-	const GRAVITY = 1800;
-	const STIFFNESS = 220;
-	const CARD = 280;
+	// A floating ID badge on a spring: drag it away and it bounces back home, leaning against the
+	// direction it travels. Distances are in px from home.
 	const STEP = 1 / 240;
-	const MAX_SPEED = 2600;
+	const REACH = 260;
 
-	// Phones have no strap (the nav is far away), so there the card only turns around its clip.
-	const strapped = new MediaQuery('width >= 64rem', true);
-
-	let scrollY = $state(0);
 	let x = $state(0);
 	let y = $state(0);
-	let angle = $state(0); // radians, positive when the card leans right
+	let angle = $state(0); // radians
 	let held = $state(false);
 
 	let vx = 0;
 	let vy = 0;
 	let spin = 0;
 	let clock = 0; // simulated seconds, so a paused tab resumes exactly where it stopped
-	let target = { x: 0, y: 0, angle: 0 };
-	let grab = { x: 0, y: 0, angle: 0 };
+	let target = { x: 0, y: 0 };
 	let press: { x: number; y: number } | null = null;
+	let from = { x: 0, y: 0 };
 	let stage: HTMLElement;
 
 	let flipped = $state(false);
@@ -48,45 +38,22 @@
 
 	function step() {
 		clock += STEP;
-		// A faint breeze, about one degree each way, that fades in so the badge starts at rest.
-		const breeze = held ? 0 : GRAVITY * 0.014 * Math.min(clock / 3, 1) * Math.sin(clock * 1.3);
-		let ax = 0;
-		let ay = 0;
-		let lean = 0;
-
-		if (strapped.current) {
-			const dy = y + STRAP;
-			const length = Math.hypot(x, dy) || 1;
-			const [px, py] = [vx, vy];
-
-			if (held) {
-				vx = clamp((target.x - x) * 22, MAX_SPEED);
-				vy = clamp((target.y - y) * 22, MAX_SPEED);
-			} else {
-				// The strap only pulls when taut. Its rest length already includes the card's weight.
-				const natural = STRAP - GRAVITY / STIFFNESS;
-				const outward = (vx * x + vy * dy) / length;
-				const pull = length > natural ? STIFFNESS * (length - natural) + 9 * outward : 0;
-				vx += (breeze - (pull * x) / length - 2 * vx) * STEP;
-				vy += (GRAVITY - (pull * dy) / length - 2 * vy) * STEP;
-			}
-			x += vx * STEP;
-			y += vy * STEP;
-			ax = clamp((vx - px) / STEP, 4500);
-			ay = clamp((vy - py) / STEP, 4500);
-			lean = Math.atan2(x, Math.max(dy, 40));
+		if (held) {
+			vx = (target.x - x) * 22;
+			vy = (target.y - y) * 22;
 		} else {
-			x = y = vx = vy = 0;
+			const bob = 4 * Math.min(clock / 3, 1) * Math.sin(clock * 1.1);
+			vx += (-110 * x - 9 * vx) * STEP;
+			vy += (110 * (bob - y) - 9 * vy) * STEP;
 		}
+		x += vx * STEP;
+		y += vy * STEP;
 
-		if (held && !strapped.current) {
-			spin = (target.angle - angle) * 18;
-		} else {
-			const torque = (ax * Math.cos(angle) + (GRAVITY - ay) * Math.sin(angle) - breeze) / CARD;
-			const follow = strapped.current ? 34 * (angle - lean) : 0;
-			spin += (-torque - follow - 4 * spin) * STEP;
-		}
-		angle = clamp(angle + spin * STEP, 1.2);
+		// About one degree of idle sway, plus the lean from moving.
+		const sway = 0.017 * Math.min(clock / 3, 1) * Math.sin(clock * 0.8);
+		const lean = clamp(vx * 0.00022, 0.35);
+		spin += (90 * (sway + lean - angle) - 9 * spin) * STEP;
+		angle += spin * STEP;
 	}
 
 	$effect(() => {
@@ -114,89 +81,53 @@
 		};
 	});
 
-	/** Pointer position relative to the clip at rest. */
-	function locate(e: PointerEvent) {
-		const box = stage.getBoundingClientRect();
-		const px = e.clientX - box.left - box.width / 2;
-		const py = e.clientY - box.top;
-		return { x: px, y: py, angle: Math.atan2(px, Math.max(py, 60)) };
-	}
-
 	function onpointerdown(e: PointerEvent) {
 		if (e.button !== 0 || prefersReducedMotion.current) return;
 		press = { x: e.clientX, y: e.clientY };
 	}
 
 	function onpointermove(e: PointerEvent) {
-		if (press && !held) {
+		if (!press) return;
+		if (!held) {
 			// Only a real drag grabs the badge, so its button and links stay clickable.
 			if (!e.buttons) press = null;
 			if (!press || Math.hypot(e.clientX - press.x, e.clientY - press.y) < 6) return;
-			const p = locate(e);
-			grab = { x: p.x - x, y: p.y - y, angle: p.angle - angle };
+			from = { x, y };
 			held = true;
 			(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
 		}
-		if (!held) return;
-		const p = locate(e);
-		const tx = p.x - grab.x;
-		const ty = p.y - grab.y + STRAP;
-		// Past its length the strap stretches less and less, like a rubber band.
-		const length = Math.hypot(tx, ty) || 1;
-		const extra = Math.max(0, length - STRAP);
-		const reach = extra ? (STRAP + 170 * (1 - Math.exp(-extra / 170))) / length : 1;
-		target = { x: tx * reach, y: ty * reach - STRAP, angle: clamp(p.angle - grab.angle, 1.1) };
+		// The further it is pulled, the less it gives.
+		const dx = from.x + e.clientX - press.x;
+		const dy = from.y + e.clientY - press.y;
+		const distance = Math.hypot(dx, dy) || 1;
+		const give = (REACH * (1 - Math.exp(-distance / REACH))) / distance;
+		target = { x: dx * give, y: dy * give };
 	}
 
 	function release() {
 		press = null;
-		if (!held) return;
 		held = false;
-		// A hard flick should swing the badge, not fling it over the nav.
-		vx = clamp(vx, 1100);
-		vy = clamp(vy, 500);
-		spin = clamp(spin, 4);
 	}
-
-	// Pushed upwards, the strap goes slack and bows out to the side.
-	const strap = $derived.by(() => {
-		const end = y + STRAP;
-		const slack = Math.max(0, STRAP - Math.hypot(x, end) - 2);
-		const bow = Math.sqrt(slack * STRAP) * 0.7 * (x < 0 ? 1 : -1);
-		return `M0 0Q${x / 2 + bow} ${end / 2 + slack * 0.4} ${x} ${end}`;
-	});
 </script>
 
-<svelte:window bind:scrollY />
-
 <div class="stage" bind:this={stage}>
-	<!-- Clipped as the page scrolls, so the strap never shows above the nav -->
-	<svg
-		class="strap hidden lg:block"
-		width="1"
-		height="1"
-		style="top: {-STRAP}px; clip-path: inset({scrollY}px -2000px -2000px)"
-		aria-hidden="true"
-	>
-		<path d={strap} class="band" />
-		<path d={strap} class="sheen" />
-	</svg>
-
 	<!-- svelte-ignore a11y_no_static_element_interactions (dragging is only for fun) -->
 	<div
 		class="badge"
 		class:held
-		style="transform: translate(-50%, 0) translate({x}px, {y}px) rotate({-angle}rad)"
+		style="transform: translate(-50%, 0) translate({x}px, {y}px) rotate({angle}rad)"
 		{onpointerdown}
 		{onpointermove}
 		onpointerup={release}
 		onpointercancel={release}
 		onlostpointercapture={(e) => e.target === e.currentTarget && release()}
 	>
-		<span class="clip"></span>
 		<div class="flipper" class:flipped>
 			<div class="card" inert={flipped}>
-				<span class="slot well"></span>
+				<p class="status">
+					<span class="dot"></span>
+					Open to work and freelance
+				</p>
 				<div class="photo">
 					<img
 						src={profile.photo}
@@ -227,7 +158,7 @@
 			</div>
 
 			<div class="card back" inert={!flipped}>
-				<span class="slot well"></span>
+				<p class="status">Let's connect</p>
 				<a
 					class="qr"
 					href={profile.whatsapp.url}
@@ -277,19 +208,10 @@
 <style>
 	.stage {
 		--w: 264px;
-		--strap: #fff;
-		--strap-edge: #c3cddc;
-		--clip: #d3dbe7;
 		position: relative;
 		z-index: 10;
 		width: var(--w);
-		height: calc(var(--w) * 1.36 + 18px);
-	}
-
-	:global(.dark) .stage {
-		--strap: #43526f;
-		--strap-edge: #2c3850;
-		--clip: #55658a;
+		height: calc(var(--w) * 1.36);
 	}
 
 	@media (width >= 64rem) {
@@ -298,31 +220,11 @@
 		}
 	}
 
-	.strap {
-		position: absolute;
-		left: 50%;
-		overflow: visible;
-		pointer-events: none;
-	}
-
-	.strap path {
-		fill: none;
-		stroke: var(--strap-edge);
-		stroke-width: 24;
-	}
-
-	.strap .sheen {
-		stroke: var(--strap);
-		stroke-width: 19;
-	}
-
 	.badge {
 		position: absolute;
 		left: 50%;
 		top: 0;
 		width: var(--w);
-		padding-top: 18px;
-		transform-origin: 50% 0;
 		will-change: transform;
 		cursor: grab;
 		touch-action: pan-y;
@@ -344,36 +246,44 @@
 		cursor: grabbing;
 	}
 
-	.clip {
-		position: absolute;
-		left: 50%;
-		top: -10px;
-		z-index: 1;
-		width: 36px;
-		height: 48px;
-		margin-left: -18px;
-		border-radius: 12px;
-		background: var(--clip);
-		box-shadow: var(--shadow-small);
-	}
-
 	.card {
 		-webkit-backface-visibility: hidden;
 		backface-visibility: hidden;
-		padding: 46px 20px 24px;
+		padding: 52px 20px 24px;
 		border-radius: 42px;
 		background: var(--clay);
 		box-shadow: var(--shadow-slab);
 	}
 
-	.slot {
+	.status {
 		position: absolute;
-		left: 50%;
-		top: 14px;
-		width: 72px;
-		height: 14px;
-		margin-left: -36px;
-		border-radius: 99px;
+		inset: 0 20px auto;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 9px;
+		height: 52px;
+		font-size: 15px;
+		font-weight: 700;
+		white-space: nowrap;
+	}
+
+	.dot {
+		width: 10px;
+		height: 10px;
+		border-radius: 50%;
+		background: var(--primary-fill);
+		animation: pulse 2.4s ease-out infinite;
+	}
+
+	@keyframes pulse {
+		from {
+			box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary-fill) 55%, transparent);
+		}
+		70%,
+		to {
+			box-shadow: 0 0 0 9px transparent;
+		}
 	}
 
 	.back {
