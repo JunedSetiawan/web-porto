@@ -31,7 +31,7 @@ export const roles = [
 
 export const stats = [
 	{ value: 2, suffix: '+', label: 'years of experience' },
-	{ value: 7, suffix: '+', label: 'projects completed' },
+	{ value: 9, suffix: '+', label: 'projects completed' },
 	{ value: 18, suffix: '', label: 'technologies used' },
 	{ value: 2, suffix: '', label: 'certifications' }
 ];
@@ -211,6 +211,46 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+	{
+		title: 'Gallimard Asia',
+		summary:
+			'Marketing platform website for hospitality, with solution, travel segment, and blog pages. I built the entire front end.',
+		image: '/media/freelance/gallimard-asia-home.webp',
+		category: 'Corporate Website',
+		tech: ['Laravel', 'Tailwind CSS', 'Alpine.js'],
+		status: 'Live',
+		description:
+			'Freelance project for a hospitality and travel marketing platform, made together with a friend. I was responsible for the entire front end: the landing page, the multi-level navigation, and the many pages for solutions, travel segments, advertising channels, pricing, and the blog, all responsive. My friend built the entire back end.',
+		screenshots: [
+			{ image: '/media/freelance/gallimard-asia-home.webp', title: 'Home Page' },
+			{ image: '/media/freelance/gallimard-asia-platform.webp', title: 'Platform Page' },
+			{ image: '/media/freelance/gallimard-asia-concierge.webp', title: 'AI Concierge Page' },
+			{ image: '/media/freelance/gallimard-asia-destinations.webp', title: 'Destinations Page' },
+			{ image: '/media/freelance/gallimard-asia-pricing.webp', title: 'Pricing Page' },
+			{ image: '/media/freelance/gallimard-asia-blogs.webp', title: 'Blog Page' }
+		],
+		links: { demo: 'https://gallimardasia.com/' }
+	},
+	{
+		title: 'WebVaultSystems',
+		summary:
+			'Animated website for a digital agency, with service pages and a project estimate form. I built the entire front end.',
+		image: '/media/freelance/webvault-home.webp',
+		category: 'Corporate Website',
+		tech: ['Next.js', 'React', 'Tailwind CSS', 'Framer Motion'],
+		status: 'Live',
+		description:
+			'Freelance project for a digital commerce and IT services company, made together with a friend. I was responsible for the entire front end: the animated home page, the individual service pages, the company pages, and the project estimate form, all responsive. My friend built the entire back end.',
+		screenshots: [
+			{ image: '/media/freelance/webvault-home.webp', title: 'Home Page' },
+			{ image: '/media/freelance/webvault-home-services.webp', title: 'Services Section' },
+			{ image: '/media/freelance/webvault-services.webp', title: 'Services Page' },
+			{ image: '/media/freelance/webvault-webdev.webp', title: 'Web Development Page' },
+			{ image: '/media/freelance/webvault-about.webp', title: 'About Page' },
+			{ image: '/media/freelance/webvault-estimate.webp', title: 'Project Estimate Page' }
+		],
+		links: { demo: 'https://webvaultsystems.com/' }
+	},
 	{
 		title: 'Zera Dashboard Laravel',
 		summary:
