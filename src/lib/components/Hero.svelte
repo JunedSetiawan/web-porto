@@ -7,13 +7,8 @@
 <section id="hero" class="overflow-x-clip pt-32 md:pt-40 lg:pt-44">
 	<div class="container-x grid items-center gap-12 lg:grid-cols-[1fr_auto] lg:gap-16">
 		<div>
-			<p class="flex items-center gap-3 text-[15px] font-medium text-muted" data-reveal>
-				<span class="size-3 shrink-0 rounded-full fill-primary shadow-none!"></span>
-				Open to work and freelance
-			</p>
-
 			<h1
-				class="mt-6 text-[clamp(2rem,10.6vw,2.625rem)] leading-[1.12] font-extrabold tracking-[-0.035em] sm:text-6xl lg:text-[72px] lg:leading-[78px]"
+				class="text-[clamp(2rem,10.6vw,2.625rem)] leading-[1.12] font-extrabold tracking-[-0.035em] sm:text-6xl lg:text-[72px] lg:leading-[78px]"
 				data-reveal
 				style="--d: 80ms"
 			>
@@ -39,7 +34,7 @@
 			</div>
 		</div>
 
-		<div class="mx-auto mt-4 lg:mt-7 lg:mr-8 lg:self-start" data-reveal style="--d: 200ms">
+		<div class="mx-auto lg:mr-8" data-reveal style="--d: 200ms">
 			<Badge />
 		</div>
 	</div>
