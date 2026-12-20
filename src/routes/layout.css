@@ -186,12 +186,6 @@
 }
 
 /* ---------- Motion ---------- */
-@keyframes float {
-	50% {
-		translate: 0 -12px;
-	}
-}
-
 @keyframes blink {
 	50% {
 		opacity: 0;
