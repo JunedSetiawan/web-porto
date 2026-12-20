@@ -9,7 +9,7 @@
 
 		<!-- Timeline: a pressed clay tube with a knob per job -->
 		<ol class="relative mt-10 space-y-14 pl-12 md:mt-14 md:space-y-18 md:pl-18">
-			<li class="well absolute inset-y-1 left-3 w-2 rounded-full" aria-hidden="true"></li>
+			<li class="well absolute inset-y-1 left-3 mb-0! w-2 rounded-full" aria-hidden="true"></li>
 			{#each experience as job (job.title)}
 				<li class="relative grid gap-x-8 md:grid-cols-[188px_1fr]" data-reveal>
 					<span
@@ -30,7 +30,8 @@
 						<p class="mt-2 text-base font-bold text-secondary">{job.role}</p>
 						<p class="mt-2 max-w-[65ch] text-pretty text-muted">{job.description}</p>
 						{#if job.bullets}
-							<ul class="mt-5 space-y-2.5">
+							<!-- The current job has long points; earlier ones are short enough for two columns -->
+							<ul class="mt-5 grid gap-x-8 gap-y-2.5 {job.current ? '' : 'lg:grid-cols-2'}">
 								{#each job.bullets as bullet (bullet)}
 									<li class="flex gap-3.5 leading-[1.65]">
 										<Icon
