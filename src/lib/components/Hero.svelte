@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Portrait from './Portrait.svelte';
+	import Badge from './Badge.svelte';
 	import Typing from './Typing.svelte';
 	import { roles } from '#lib/data.ts';
 </script>
@@ -18,7 +18,7 @@
 				style="--d: 80ms"
 			>
 				<span class="block">Juned</span>
-				<span class="block text-primary">Setiawan Suyadi</span>
+				<span class="block">Setiawan Suyadi</span>
 			</h1>
 
 			<div class="mt-6" data-reveal style="--d: 160ms">
@@ -39,8 +39,8 @@
 			</div>
 		</div>
 
-		<div class="mx-auto" data-reveal style="--d: 200ms">
-			<Portrait />
+		<div class="mx-auto mt-4 lg:mt-7 lg:mr-8 lg:self-start" data-reveal style="--d: 200ms">
+			<Badge />
 		</div>
 	</div>
 </section>
