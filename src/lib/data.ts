@@ -72,14 +72,26 @@ export const experience: Job[] = [
 		title: 'Freelance Web Developer',
 		role: 'Laravel web developer',
 		description:
-			'Built responsive company profile sites with a custom CMS, from database design to front end, together with a friend.'
+			'Created company profile websites with a CMS using the Laravel framework. Developed modern, responsive web applications with a focus on performance, user experience, and maintainable code architecture, together with a friend.',
+		bullets: [
+			'Full-stack web development using the Laravel framework',
+			'Content Management System (CMS) development',
+			'Database design and optimization',
+			'Responsive design implementation'
+		]
 	},
 	{
 		period: 'Jan to Jun 2021',
-		title: 'Internship, DPMPTSP',
-		role: 'PHP web developer',
+		title: 'Vocational School Internship',
+		role: 'PHP web developer, One-Stop Investment and Integrated Services Agency (DPMPTSP)',
 		description:
-			"Replaced the office's Google Forms process with a complete survey information system."
+			'Created a survey information system web application to replace the surveys that registrants at the office filled in on Google Forms. Gained hands-on experience in government sector web development and user requirement analysis.',
+		bullets: [
+			'Developed a complete survey information system from scratch',
+			'Replaced the manual Google Forms process with an automated web system',
+			'Collaborated with government office staff for requirements gathering',
+			'Improved office efficiency through digital transformation'
+		]
 	}
 ];
 
