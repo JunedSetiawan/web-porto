@@ -70,7 +70,7 @@ export const experience: Job[] = [
 	{
 		period: 'May 2024 to Jul 2025',
 		title: 'Freelance Web Developer',
-		role: 'Laravel web developer',
+		role: 'Laravel and Next.js front-end web developer',
 		description:
 			'Created company profile websites with a CMS using the Laravel framework. Developed modern, responsive web applications with a focus on performance, user experience, and maintainable code architecture, together with a friend.',
 		bullets: [
@@ -78,6 +78,19 @@ export const experience: Job[] = [
 			'Content Management System (CMS) development',
 			'Database design and optimization',
 			'Responsive design implementation'
+		]
+	},
+	{
+		period: 'Sep 2024 to Feb 2025',
+		title: 'University Internship',
+		role: 'Full-stack Laravel developer and database designer, SMP Negeri 1 Ponorogo',
+		description:
+			'Six-month internship from my diploma program at a junior high school, where I designed the database and built SIBKA ZAPO, the school counseling (BK) information system, end to end for admins, counselors, and students.',
+		bullets: [
+			'Designed the relational database for students, classes, school years, semesters, attendance, and counseling records',
+			'Built the full Laravel app with Splade and DaisyUI, including Excel import of student data and PDF attendance exports',
+			'Sent WhatsApp alerts to parents for every absence through the Fonnte API',
+			'Built one-on-one counseling chat between counselors and students, with access control for three roles'
 		]
 	},
 	{
@@ -324,7 +337,7 @@ export const projects: Project[] = [
 		tech: ['Laravel', 'Splade', 'DaisyUI', 'MySQL'],
 		status: 'Completed',
 		description:
-			'A counseling (BK) information system for a junior high school, built during my internship. Admins and counselors manage students, teachers, classes, and school years, with an Excel import for student data. Homeroom attendance is taken per class with present, sick, permit, or absent, and an absence sends a WhatsApp message to the parents through Fonnte; the attendance history can be exported to PDF. Counselors record student achievements and violations, publish classical guidance materials per grade and semester, and receive information reports sent through a public form. Each class has a counselor in charge for one-on-one counseling through a chat room between the counselor and the student. There are three roles: admin, counselor, and student.',
+			"A counseling (BK) information system for SMP Negeri 1 Ponorogo, built during my six-month university internship (Sep 2024 to Feb 2025), where I was the full-stack developer and database designer. Admins manage students, teachers, classes, school years, and semesters, import student data from Excel, and keep each student's class history as they move up a grade. Homeroom teachers take attendance per class (present, sick, permit, or absent); every absence sends a WhatsApp message to the parents through Fonnte, and the attendance history can be viewed by date and exported to PDF. Counselors record student achievements and violations, publish classical guidance materials for grades 7, 8, and 9 per semester, and follow up information reports sent through a public form. Each class has a counselor in charge for one-on-one counseling through a chat room between the counselor and the student. There are three roles: admin, counselor, and student.",
 		screenshots: [
 			{ image: '/media/kp-project/public-home.webp', title: 'Landing Page' },
 			{ image: '/media/kp-project/public-report-form.webp', title: 'Public Report Form' },
