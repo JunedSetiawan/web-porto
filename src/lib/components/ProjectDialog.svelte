@@ -103,6 +103,8 @@
 								<img
 									src={item.image}
 									alt=""
+									loading="lazy"
+									decoding="async"
 									class="aspect-16/9 w-full object-cover object-left-top"
 								/>
 							</button>
