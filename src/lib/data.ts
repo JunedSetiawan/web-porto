@@ -414,7 +414,7 @@ export const projects: Project[] = [
 		links: { demo: 'https://gallimardadvisory.com/' }
 	},
 	{
-		title: 'Counseling Records',
+		title: 'SI-PEKA',
 		summary:
 			'Records violations, awards, counseling, and home visits, with recaps and filters, installable as a PWA.',
 		image: '/media/si-peka/dashboard.webp',
@@ -422,7 +422,7 @@ export const projects: Project[] = [
 		tech: ['Next.js', 'Refine.dev', 'AdonisJS', 'RBAC', 'PWA', 'PostgreSQL'],
 		status: 'Completed',
 		description:
-			"Website that manages information sources on Regulations, Violations, Order Awards, Counselling, Home Visits and Student Calls. On this website there is also a recap of violations and awards, lots of filters and a beautiful and optimal dashboard. For the frontend system, use NextJS from refine.dev. Backend uses AdonisJS with RBAC and JWT http-cookie which is safe from both the client and server sides. And it's also equipped with PWA so it's easy to access.",
+			'A counseling (BK) records system for a school. Staff manage the school regulations and record student violations, order awards, counseling sessions, home visits, and student calls, each filterable by class and student. Awards go through an approval step, and a home visit is sent to the parents, who approve or reject it from a link while the teacher who planned it is notified on WhatsApp through Fonnte. The dashboard shows charts per school year, and the recap pages summarize violations and awards per class, semester, and year, with a monthly violation report and a list of problematic students. Admins, teachers, and students each get their own view, and the app can be installed as a PWA. The front end is built with Next.js, Refine, and Ant Design; the back end is an AdonisJS API with role-based access and a PostgreSQL database.',
 		screenshots: [
 			{ image: '/media/si-peka/landing.webp', title: 'Landing Page' },
 			{ image: '/media/si-peka/login.webp', title: 'Login Page' },
