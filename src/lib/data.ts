@@ -417,12 +417,39 @@ export const projects: Project[] = [
 		title: 'Counseling Records',
 		summary:
 			'Records violations, awards, counseling, and home visits, with recaps and filters, installable as a PWA.',
-		image: '/media/freelance/counseling.png',
+		image: '/media/si-peka/dashboard.webp',
 		category: 'Information System',
 		tech: ['Next.js', 'Refine.dev', 'AdonisJS', 'RBAC', 'PWA', 'PostgreSQL'],
 		status: 'Completed',
 		description:
 			"Website that manages information sources on Regulations, Violations, Order Awards, Counselling, Home Visits and Student Calls. On this website there is also a recap of violations and awards, lots of filters and a beautiful and optimal dashboard. For the frontend system, use NextJS from refine.dev. Backend uses AdonisJS with RBAC and JWT http-cookie which is safe from both the client and server sides. And it's also equipped with PWA so it's easy to access.",
+		screenshots: [
+			{ image: '/media/si-peka/landing.webp', title: 'Landing Page' },
+			{ image: '/media/si-peka/login.webp', title: 'Login Page' },
+			{ image: '/media/si-peka/dashboard.webp', title: 'Dashboard' },
+			{ image: '/media/si-peka/dashboard-violations.webp', title: 'Violation Charts' },
+			{ image: '/media/si-peka/users.webp', title: 'User Management' },
+			{ image: '/media/si-peka/regulations.webp', title: 'School Regulations' },
+			{ image: '/media/si-peka/violations.webp', title: 'Student Violations' },
+			{ image: '/media/si-peka/violation-create.webp', title: 'Record Violation Form' },
+			{ image: '/media/si-peka/violations-monthly-report.webp', title: 'Monthly Violation Report' },
+			{ image: '/media/si-peka/violations-problematic.webp', title: 'Problematic Students' },
+			{ image: '/media/si-peka/awards.webp', title: 'Order Awards' },
+			{ image: '/media/si-peka/award-create.webp', title: 'Add Award Form' },
+			{ image: '/media/si-peka/counselings.webp', title: 'Counseling Records' },
+			{ image: '/media/si-peka/counseling-create.webp', title: 'Add Counseling Form' },
+			{ image: '/media/si-peka/home-visits.webp', title: 'Home Visits' },
+			{ image: '/media/si-peka/home-visit-detail.webp', title: 'Home Visit Detail' },
+			{ image: '/media/si-peka/parent-approval.webp', title: 'Parent Visit Approval' },
+			{ image: '/media/si-peka/student-calls.webp', title: 'Student Calls' },
+			{ image: '/media/si-peka/student-call-create.webp', title: 'Student Call Form' },
+			{ image: '/media/si-peka/recap-class.webp', title: 'Class Recap' },
+			{ image: '/media/si-peka/recap-semester.webp', title: 'Semester Recap' },
+			{ image: '/media/si-peka/recap-yearly.webp', title: 'Yearly Recap' },
+			{ image: '/media/si-peka/teacher-dashboard.webp', title: 'Teacher Dashboard' },
+			{ image: '/media/si-peka/student-dashboard.webp', title: 'Student Dashboard' },
+			{ image: '/media/si-peka/mobile-student-dashboard.webp', title: 'Mobile View' }
+		],
 		links: { github: 'https://github.com/JunedSetiawan/fe-simbah-bk' }
 	}
 ];
