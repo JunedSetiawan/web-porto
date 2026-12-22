@@ -31,7 +31,7 @@ export const roles = [
 
 export const stats = [
 	{ value: 2, suffix: '+', label: 'years of experience' },
-	{ value: 10, suffix: '+', label: 'projects completed' },
+	{ value: 11, suffix: '+', label: 'projects completed' },
 	{ value: 18, suffix: '', label: 'technologies used' },
 	{ value: 2, suffix: '', label: 'certifications' }
 ];
@@ -275,6 +275,45 @@ export const projects: Project[] = [
 			{ image: '/media/waroenk-kasir-pos/login.webp', title: 'Login Page' }
 		],
 		links: { github: 'https://github.com/JunedSetiawan/waroenk-kasir-pos' }
+	},
+	{
+		title: 'SIBKA ZAPO',
+		summary:
+			'A school counseling system for a junior high school, with attendance, student records, counseling materials, and one-on-one counseling chat.',
+		image: '/media/kp-project/dashboard.webp',
+		category: 'Information System',
+		tech: ['Laravel', 'Splade', 'DaisyUI', 'MySQL'],
+		status: 'Completed',
+		description:
+			'A counseling (BK) information system for a junior high school, built during my internship. Admins and counselors manage students, teachers, classes, and school years, with an Excel import for student data. Homeroom attendance is taken per class with present, sick, permit, or absent, and an absence sends a WhatsApp message to the parents through Fonnte; the attendance history can be exported to PDF. Counselors record student achievements and violations, publish classical guidance materials per grade and semester, and receive information reports sent through a public form. Each class has a counselor in charge for one-on-one counseling through a chat room between the counselor and the student. There are three roles: admin, counselor, and student.',
+		screenshots: [
+			{ image: '/media/kp-project/public-home.webp', title: 'Landing Page' },
+			{ image: '/media/kp-project/public-report-form.webp', title: 'Public Report Form' },
+			{ image: '/media/kp-project/login.webp', title: 'Login Page' },
+			{ image: '/media/kp-project/dashboard.webp', title: 'Dashboard' },
+			{ image: '/media/kp-project/student.webp', title: 'Student Data' },
+			{ image: '/media/kp-project/student-create.webp', title: 'Add Student Form' },
+			{ image: '/media/kp-project/student-detail.webp', title: 'Student Detail' },
+			{ image: '/media/kp-project/student-delete-confirm.webp', title: 'Delete Confirmation' },
+			{ image: '/media/kp-project/teacher.webp', title: 'Teacher Data' },
+			{ image: '/media/kp-project/classroom.webp', title: 'Classes' },
+			{ image: '/media/kp-project/school-year.webp', title: 'School Years' },
+			{ image: '/media/kp-project/user.webp', title: 'User Accounts' },
+			{ image: '/media/kp-project/attendance-fill-selected.webp', title: 'Class Attendance' },
+			{ image: '/media/kp-project/attendance-history-dates.webp', title: 'Attendance by Date' },
+			{ image: '/media/kp-project/attendance-history-detail.webp', title: 'Attendance History' },
+			{ image: '/media/kp-project/student-class-history.webp', title: 'Class History' },
+			{ image: '/media/kp-project/achievement.webp', title: 'Student Achievements' },
+			{ image: '/media/kp-project/violation.webp', title: 'Student Violations' },
+			{ image: '/media/kp-project/information-service.webp', title: 'Information Reports' },
+			{ image: '/media/kp-project/individual-service.webp', title: 'Individual Counseling' },
+			{ image: '/media/kp-project/individual-service-chat.webp', title: 'Counseling Chat' },
+			{ image: '/media/kp-project/material.webp', title: 'Counseling Materials' },
+			{ image: '/media/kp-project/classical-grade-7.webp', title: 'Classical Guidance Materials' },
+			{ image: '/media/kp-project/student-role-dashboard.webp', title: 'Student Dashboard' },
+			{ image: '/media/kp-project/dark-dashboard.webp', title: 'Dark Mode' }
+		],
+		links: {}
 	},
 	{
 		title: 'Zera Dashboard Laravel',
