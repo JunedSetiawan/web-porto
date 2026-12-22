@@ -31,7 +31,7 @@ export const roles = [
 
 export const stats = [
 	{ value: 2, suffix: '+', label: 'years of experience' },
-	{ value: 9, suffix: '+', label: 'projects completed' },
+	{ value: 10, suffix: '+', label: 'projects completed' },
 	{ value: 18, suffix: '', label: 'technologies used' },
 	{ value: 2, suffix: '', label: 'certifications' }
 ];
@@ -250,6 +250,31 @@ export const projects: Project[] = [
 			{ image: '/media/freelance/webvault-estimate.webp', title: 'Project Estimate Page' }
 		],
 		links: { demo: 'https://webvaultsystems.com/' }
+	},
+	{
+		title: 'Waroenk Kasir POS',
+		summary:
+			'A point of sale app for small food stalls, with a stock-checked cart, several payment methods, thermal receipts, and sales reports.',
+		image: '/media/waroenk-kasir-pos/cashier-cart.webp',
+		category: 'Web Application',
+		tech: ['Laravel', 'Alpine.js', 'Tailwind CSS', 'SQLite'],
+		status: 'Completed',
+		description:
+			'A cashier app for a small food stall. The cashier picks menu items by category into a cart that checks stock, then completes the order with a table number, a tax in percent or rupiah, and payment by cash, debit, credit, QRIS, or transfer, with the change calculated automatically. Every transaction prints an 80 mm thermal receipt. The dashboard shows daily sales, a seven-day revenue chart, best-selling products, and low stock, and the transaction log can be filtered by date and payment method and exported to CSV. Users, roles, and permissions are managed with Spatie Permission, and the store details on the receipt are editable from the settings page.',
+		screenshots: [
+			{ image: '/media/waroenk-kasir-pos/cashier-cart.webp', title: 'Cashier Page' },
+			{ image: '/media/waroenk-kasir-pos/cashier-checkout.webp', title: 'Checkout Form' },
+			{ image: '/media/waroenk-kasir-pos/cashier-receipt.webp', title: 'Payment Receipt' },
+			{ image: '/media/waroenk-kasir-pos/dashboard.webp', title: 'Dashboard' },
+			{ image: '/media/waroenk-kasir-pos/dark-dashboard.webp', title: 'Dashboard Dark Mode' },
+			{ image: '/media/waroenk-kasir-pos/transactions.webp', title: 'Transaction Log' },
+			{ image: '/media/waroenk-kasir-pos/transactions-detail.webp', title: 'Transaction Detail' },
+			{ image: '/media/waroenk-kasir-pos/products.webp', title: 'Product Management' },
+			{ image: '/media/waroenk-kasir-pos/roles-edit.webp', title: 'Role Permissions' },
+			{ image: '/media/waroenk-kasir-pos/settings.webp', title: 'Store Settings' },
+			{ image: '/media/waroenk-kasir-pos/login.webp', title: 'Login Page' }
+		],
+		links: { github: 'https://github.com/JunedSetiawan/waroenk-kasir-pos' }
 	},
 	{
 		title: 'Zera Dashboard Laravel',
