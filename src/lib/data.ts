@@ -72,12 +72,12 @@ export const experience: Job[] = [
 		title: 'Freelance Web Developer',
 		role: 'Laravel and Next.js front-end web developer',
 		description:
-			'Created company profile websites with a CMS using the Laravel framework. Developed modern, responsive web applications with a focus on performance, user experience, and maintainable code architecture, together with a friend.',
+			'Built the front end of company profile and marketing websites for freelance clients with Laravel and Next.js, together with a friend who handled the back end and the CMS.',
 		bullets: [
-			'Full-stack web development using the Laravel framework',
-			'Content Management System (CMS) development',
-			'Database design and optimization',
-			'Responsive design implementation'
+			'Turned designs into responsive pages with Laravel Blade, Tailwind CSS, and Alpine.js',
+			'Built animated websites with Next.js, React, and Framer Motion',
+			'Built the CMS form controls and pages on top of the back end made by my friend',
+			'Fixed bugs and improved the CMS dashboard together with the back-end developer'
 		]
 	},
 	{
