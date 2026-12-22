@@ -212,6 +212,45 @@ export type Project = {
 
 export const projects: Project[] = [
 	{
+		title: 'SI-PEKA',
+		summary:
+			'Records violations, awards, counseling, and home visits, with recaps and filters, installable as a PWA.',
+		image: '/media/si-peka/dashboard.webp',
+		category: 'Information System',
+		tech: ['Next.js', 'Refine.dev', 'AdonisJS', 'RBAC', 'PWA', 'PostgreSQL'],
+		status: 'Completed',
+		description:
+			'A counseling (BK) records system for a school. Staff manage the school regulations and record student violations, order awards, counseling sessions, home visits, and student calls, each filterable by class and student. Awards go through an approval step, and a home visit is sent to the parents, who approve or reject it from a link while the teacher who planned it is notified on WhatsApp through Fonnte. The dashboard shows charts per school year, and the recap pages summarize violations and awards per class, semester, and year, with a monthly violation report and a list of problematic students. Admins, teachers, and students each get their own view, and the app can be installed as a PWA. The front end is built with Next.js, Refine, and Ant Design; the back end is an AdonisJS API with role-based access and a PostgreSQL database.',
+		screenshots: [
+			{ image: '/media/si-peka/landing.webp', title: 'Landing Page' },
+			{ image: '/media/si-peka/login.webp', title: 'Login Page' },
+			{ image: '/media/si-peka/dashboard.webp', title: 'Dashboard' },
+			{ image: '/media/si-peka/dashboard-violations.webp', title: 'Violation Charts' },
+			{ image: '/media/si-peka/users.webp', title: 'User Management' },
+			{ image: '/media/si-peka/regulations.webp', title: 'School Regulations' },
+			{ image: '/media/si-peka/violations.webp', title: 'Student Violations' },
+			{ image: '/media/si-peka/violation-create.webp', title: 'Record Violation Form' },
+			{ image: '/media/si-peka/violations-monthly-report.webp', title: 'Monthly Violation Report' },
+			{ image: '/media/si-peka/violations-problematic.webp', title: 'Problematic Students' },
+			{ image: '/media/si-peka/awards.webp', title: 'Order Awards' },
+			{ image: '/media/si-peka/award-create.webp', title: 'Add Award Form' },
+			{ image: '/media/si-peka/counselings.webp', title: 'Counseling Records' },
+			{ image: '/media/si-peka/counseling-create.webp', title: 'Add Counseling Form' },
+			{ image: '/media/si-peka/home-visits.webp', title: 'Home Visits' },
+			{ image: '/media/si-peka/home-visit-detail.webp', title: 'Home Visit Detail' },
+			{ image: '/media/si-peka/parent-approval.webp', title: 'Parent Visit Approval' },
+			{ image: '/media/si-peka/student-calls.webp', title: 'Student Calls' },
+			{ image: '/media/si-peka/student-call-create.webp', title: 'Student Call Form' },
+			{ image: '/media/si-peka/recap-class.webp', title: 'Class Recap' },
+			{ image: '/media/si-peka/recap-semester.webp', title: 'Semester Recap' },
+			{ image: '/media/si-peka/recap-yearly.webp', title: 'Yearly Recap' },
+			{ image: '/media/si-peka/teacher-dashboard.webp', title: 'Teacher Dashboard' },
+			{ image: '/media/si-peka/student-dashboard.webp', title: 'Student Dashboard' },
+			{ image: '/media/si-peka/mobile-student-dashboard.webp', title: 'Mobile View' }
+		],
+		links: { github: 'https://github.com/JunedSetiawan/fe-simbah-bk' }
+	},
+	{
 		title: 'Gallimard Asia',
 		summary:
 			'Marketing platform website for hospitality, with solution, travel segment, and blog pages. I built the entire front end.',
@@ -412,44 +451,5 @@ export const projects: Project[] = [
 		description:
 			'Another freelance company profile project with integrated CMS solution. Handled complete front-end development including responsive design, form controls, and user interface for content management. Collaborated with backend developer to ensure seamless CMS functionality.',
 		links: { demo: 'https://gallimardadvisory.com/' }
-	},
-	{
-		title: 'SI-PEKA',
-		summary:
-			'Records violations, awards, counseling, and home visits, with recaps and filters, installable as a PWA.',
-		image: '/media/si-peka/dashboard.webp',
-		category: 'Information System',
-		tech: ['Next.js', 'Refine.dev', 'AdonisJS', 'RBAC', 'PWA', 'PostgreSQL'],
-		status: 'Completed',
-		description:
-			'A counseling (BK) records system for a school. Staff manage the school regulations and record student violations, order awards, counseling sessions, home visits, and student calls, each filterable by class and student. Awards go through an approval step, and a home visit is sent to the parents, who approve or reject it from a link while the teacher who planned it is notified on WhatsApp through Fonnte. The dashboard shows charts per school year, and the recap pages summarize violations and awards per class, semester, and year, with a monthly violation report and a list of problematic students. Admins, teachers, and students each get their own view, and the app can be installed as a PWA. The front end is built with Next.js, Refine, and Ant Design; the back end is an AdonisJS API with role-based access and a PostgreSQL database.',
-		screenshots: [
-			{ image: '/media/si-peka/landing.webp', title: 'Landing Page' },
-			{ image: '/media/si-peka/login.webp', title: 'Login Page' },
-			{ image: '/media/si-peka/dashboard.webp', title: 'Dashboard' },
-			{ image: '/media/si-peka/dashboard-violations.webp', title: 'Violation Charts' },
-			{ image: '/media/si-peka/users.webp', title: 'User Management' },
-			{ image: '/media/si-peka/regulations.webp', title: 'School Regulations' },
-			{ image: '/media/si-peka/violations.webp', title: 'Student Violations' },
-			{ image: '/media/si-peka/violation-create.webp', title: 'Record Violation Form' },
-			{ image: '/media/si-peka/violations-monthly-report.webp', title: 'Monthly Violation Report' },
-			{ image: '/media/si-peka/violations-problematic.webp', title: 'Problematic Students' },
-			{ image: '/media/si-peka/awards.webp', title: 'Order Awards' },
-			{ image: '/media/si-peka/award-create.webp', title: 'Add Award Form' },
-			{ image: '/media/si-peka/counselings.webp', title: 'Counseling Records' },
-			{ image: '/media/si-peka/counseling-create.webp', title: 'Add Counseling Form' },
-			{ image: '/media/si-peka/home-visits.webp', title: 'Home Visits' },
-			{ image: '/media/si-peka/home-visit-detail.webp', title: 'Home Visit Detail' },
-			{ image: '/media/si-peka/parent-approval.webp', title: 'Parent Visit Approval' },
-			{ image: '/media/si-peka/student-calls.webp', title: 'Student Calls' },
-			{ image: '/media/si-peka/student-call-create.webp', title: 'Student Call Form' },
-			{ image: '/media/si-peka/recap-class.webp', title: 'Class Recap' },
-			{ image: '/media/si-peka/recap-semester.webp', title: 'Semester Recap' },
-			{ image: '/media/si-peka/recap-yearly.webp', title: 'Yearly Recap' },
-			{ image: '/media/si-peka/teacher-dashboard.webp', title: 'Teacher Dashboard' },
-			{ image: '/media/si-peka/student-dashboard.webp', title: 'Student Dashboard' },
-			{ image: '/media/si-peka/mobile-student-dashboard.webp', title: 'Mobile View' }
-		],
-		links: { github: 'https://github.com/JunedSetiawan/fe-simbah-bk' }
 	}
 ];
