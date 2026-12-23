@@ -432,14 +432,51 @@ export const projects: Project[] = [
 		links: { github: 'https://github.com/JunedSetiawan/blog-splade' }
 	},
 	{
-		title: 'System Inventory Web',
-		summary: 'Inventory, purchasing, and sales management with role-based access.',
-		image: '/media/pr-image/zeralogin.png',
+		title: 'Inventory Management System',
+		summary:
+			'Stock, purchase, and sales management for four roles, with a report dashboard, automatic stock updates, and a guard against selling more than is in stock.',
+		image: '/media/inventori-app/dashboard.webp',
 		category: 'Business Application',
-		tech: ['Laravel', 'MySQL', 'Bootstrap', 'Chart.js'],
+		tech: ['Laravel', 'Splade', 'DaisyUI', 'MySQL', 'RBAC'],
 		status: 'Completed',
 		description:
-			'Website for inventory management, purchasing, sales, and manager with RBAC running well',
+			'A web app to manage inventory items, purchases, and sales, with four roles: super admin, manager, sales, and purchase. A sale or purchase can hold many items at once, gets its number automatically, and moves the stock up or down, also when it is edited or deleted. Every transaction is saved in a single database transaction, so a sale that asks for more than the stock is refused with a clear message and nothing is half saved, and a purchase whose items were already sold cannot be removed. Sales and purchase staff can only edit their own records, the manager can see everything without changing it, and the super admin manages items and user accounts. The dashboard adapts to each role: revenue and spending for the last 30 days compared with the 30 days before, a daily sales and purchase chart, best-selling items, the lowest stock, and the latest transactions, while staff only see figures for their own transactions. Lists can be searched and exported to Excel, CSV, or PDF, and the interface has a dark mode. Feature tests cover the access rules and the stock logic.',
+		screenshots: [
+			{ image: '/media/inventori-app/login.webp', title: 'Login Page' },
+			{ image: '/media/inventori-app/dashboard.webp', title: 'Report Dashboard' },
+			{
+				image: '/media/inventori-app/dashboard-reports.webp',
+				title: 'Best Sellers and Recent Transactions'
+			},
+			{ image: '/media/inventori-app/dashboard-dark.webp', title: 'Dashboard Dark Mode' },
+			{ image: '/media/inventori-app/inventory.webp', title: 'Inventory List' },
+			{ image: '/media/inventori-app/inventory-create.webp', title: 'Add Item Form' },
+			{ image: '/media/inventori-app/inventory-created.webp', title: 'Item Added' },
+			{ image: '/media/inventori-app/inventory-edit.webp', title: 'Edit Item' },
+			{
+				image: '/media/inventori-app/inventory-delete-refused.webp',
+				title: 'Delete Refused for Items in Use'
+			},
+			{ image: '/media/inventori-app/users.webp', title: 'User Management' },
+			{ image: '/media/inventori-app/users-export.webp', title: 'Export to Excel, CSV, or PDF' },
+			{ image: '/media/inventori-app/user-create-email-taken.webp', title: 'Add User Validation' },
+			{ image: '/media/inventori-app/user-edit.webp', title: 'Edit User' },
+			{ image: '/media/inventori-app/sales.webp', title: 'Sales List (Sales Role)' },
+			{ image: '/media/inventori-app/sale-detail.webp', title: 'Sale Detail' },
+			{ image: '/media/inventori-app/sale-create.webp', title: 'Record a Sale' },
+			{ image: '/media/inventori-app/sale-stock-error.webp', title: 'Not Enough Stock' },
+			{ image: '/media/inventori-app/sale-created.webp', title: 'Sale Saved' },
+			{ image: '/media/inventori-app/sale-edit.webp', title: 'Edit Sale' },
+			{ image: '/media/inventori-app/delete-confirm.webp', title: 'Delete Confirmation' },
+			{ image: '/media/inventori-app/sale-history.webp', title: 'My Sales History' },
+			{ image: '/media/inventori-app/manager-sales.webp', title: 'Manager Read-only View' },
+			{ image: '/media/inventori-app/purchases.webp', title: 'Purchase List' },
+			{ image: '/media/inventori-app/purchase-detail.webp', title: 'Purchase Detail' },
+			{ image: '/media/inventori-app/purchase-create.webp', title: 'Record a Purchase' },
+			{ image: '/media/inventori-app/purchase-created.webp', title: 'Purchase Saved' },
+			{ image: '/media/inventori-app/purchase-history.webp', title: 'My Purchase History' },
+			{ image: '/media/inventori-app/dark-mode.webp', title: 'Dark Mode' }
+		],
 		links: { github: 'https://github.com/JunedSetiawan/inventori-app' }
 	},
 	{
